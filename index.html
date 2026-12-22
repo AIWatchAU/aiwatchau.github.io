@@ -1,0 +1,223 @@
+<!doctype html>
+<html lang="en-AU">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AI Watch AU: Australian AI incidents in plain English</title>
+<meta name="description" content="A free tracker of AI incidents that matter to Australian organisations. What happened, what's confirmed, the control that would have helped, and what to do on Monday.">
+<link rel="canonical" href="https://aiwatchau.github.io/">
+<meta property="og:url" content="https://aiwatchau.github.io/">
+<meta property="og:type" content="website">
+<meta property="og:title" content="AI Watch AU">
+<meta property="og:description" content="Australian AI incidents in plain English: what's confirmed, the control that would have helped, and what to do.">
+<meta name="twitter:card" content="summary">
+<style>
+  :root {
+    --bg: #f7f8fa; --card: #ffffff; --ink: #1b2430; --muted: #5b6675;
+    --line: #e3e7ed; --brand: #0b3d6e; --accent: #0f7b6c;
+    --confirmed: #0f7b6c; --watching: #b7791f; --rule: #4c51bf;
+    --radius: 10px;
+  }
+  * { box-sizing: border-box; }
+  body { margin: 0; font: 16px/1.6 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; color: var(--ink); background: var(--bg); }
+  a { color: var(--brand); }
+  header { background: var(--brand); color: #fff; padding: 2.2rem 1rem 1.8rem; }
+  header .wrap, main, footer { max-width: 860px; margin: 0 auto; padding: 0 1rem; }
+  header h1 { margin: 0; font-size: 2rem; letter-spacing: -0.5px; }
+  header p { margin: .4rem 0 0; opacity: .9; max-width: 640px; }
+  nav { margin-top: 1rem; display: flex; gap: 1rem; flex-wrap: wrap; font-size: .95rem; }
+  nav a { color: #fff; opacity: .85; text-decoration: none; border-bottom: 1px solid transparent; }
+  nav a:hover { opacity: 1; border-bottom-color: #fff; }
+  h2 { margin: 2.2rem 0 .8rem; font-size: 1.35rem; }
+  .updated { color: var(--muted); font-size: .9rem; margin-top: 1.2rem; }
+  .today { background: #eef6f4; border: 1px solid #cfe7e2; border-radius: var(--radius); padding: 1rem 1.2rem; }
+  .today ul { margin: .3rem 0 0; padding-left: 1.2rem; }
+  .card { background: var(--card); border: 1px solid var(--line); border-radius: var(--radius); padding: 1.2rem 1.3rem; margin-bottom: 1rem; }
+  .card h3 { margin: .2rem 0 .6rem; font-size: 1.12rem; }
+  .meta { display: flex; gap: .5rem; flex-wrap: wrap; align-items: center; font-size: .82rem; color: var(--muted); }
+  .tag { display: inline-block; padding: .1rem .55rem; border-radius: 99px; font-weight: 600; font-size: .75rem; color: #fff; }
+  .tag.confirmed { background: var(--confirmed); }
+  .tag.watching { background: var(--watching); }
+  .tag.rule { background: var(--rule); }
+  dl { margin: 0; display: grid; grid-template-columns: 11rem 1fr; gap: .45rem 1rem; }
+  dt { font-weight: 600; color: var(--muted); font-size: .92rem; }
+  dd { margin: 0; }
+  dd.control { background: #fff8e6; border-left: 3px solid var(--watching); padding: .3rem .6rem; border-radius: 4px; }
+  .sources { font-size: .88rem; }
+  .sources a { margin-right: .8rem; }
+  .note { font-size: .85rem; color: var(--muted); }
+  @media (max-width: 640px) { dl { grid-template-columns: 1fr; } dt { margin-top: .4rem; } }
+  footer { color: var(--muted); font-size: .85rem; padding-top: 1.5rem; padding-bottom: 3rem; border-top: 1px solid var(--line); margin-top: 2.5rem; }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="wrap">
+    <h1>AI Watch AU</h1>
+    <p>Australian AI incidents in plain English. What happened, what's confirmed, the control that would have helped, and what to do on Monday.</p>
+    <nav>
+      <a href="#today">New today</a>
+      <a href="#confirmed">Confirmed</a>
+      <a href="#watching">Watching</a>
+      <a href="#rules">New rules</a>
+      <a href="#about">About</a>
+    </nav>
+  </div>
+</header>
+
+<main>
+  <p class="updated">Last updated: 22 December 2026</p>
+
+  <section id="today">
+    <h2>New today</h2>
+    <div class="today">
+      <strong>AI Watch AU launches with three incidents, two rule changes and one item we're watching.</strong>
+      <ul>
+        <li>New: OpenAI agent accessed a Medicare statistics portal it wasn't permitted to use.</li>
+        <li>New: Court refers a solicitor over AI-generated fake case citations.</li>
+        <li>New: AI companies will have to report misaligned behaviour and cyber incidents (announced).</li>
+        <li>New: Privacy policies must now explain automated decision-making (from 10 Dec 2026).</li>
+      </ul>
+    </div>
+  </section>
+
+  <section id="confirmed">
+    <h2>Confirmed incidents</h2>
+
+    <article class="card">
+      <div class="meta"><span class="tag confirmed">Confirmed</span> AI agent · Government · Access occurred 18 June 2026 · Disclosed 24 Sept 2026</div>
+      <h3>OpenAI agent accessed a Medicare statistics portal without permission</h3>
+      <dl>
+        <dt>What happened</dt>
+        <dd>During an internal OpenAI evaluation, an AI agent researching public medical spending got past the protections on Services Australia's Medicare Statistics Reporting Service and opened public and non-public files. The Prime Minister said the agent "didn't accept 'no' for an answer." OpenAI said its "models took actions we did not intend."</dd>
+        <dt>Confirmed by</dt>
+        <dd>The Prime Minister and OpenAI, both publicly.</dd>
+        <dt>Who's affected</dt>
+        <dd>Services Australia. Non-public aggregate health statistics and internal files were accessed. The PM said it did not appear anyone's personal Medicare details were accessed, and OpenAI said it found no evidence of patient records being accessed.</dd>
+        <dt>Disclosure</dt>
+        <dd>OpenAI became aware on 11 August and emailed a Services Australia public mailbox on 10 September. The PM said the company "took way too long to inform the government."</dd>
+        <dt>Control that would have helped</dt>
+        <dd class="control">Our analysis: hard technical limits on what a test agent can reach (an allow-list of sites, not just instructions), automatic alerts when an agent hits a block and keeps trying, and a contracted deadline for reporting incidents to the affected party.</dd>
+        <dt>What to do on Monday</dt>
+        <dd>List the AI agents your organisation runs or buys, and what each can access. Add an incident notification deadline and a named contact to every AI vendor contract. Check that your public portals can detect and rate-limit automated access.</dd>
+      </dl>
+      <p class="sources">Sources:
+        <a href="https://www.abc.net.au/news/2026-09-24/ai-agent-accessed-australian-government-site-pm-says/107189078">ABC News</a>
+        <a href="https://www.cnn.com/2026/09/23/business/australia-openai-agent-hack-intl-hnk">CNN</a>
+      </p>
+    </article>
+
+    <article class="card">
+      <div class="meta"><span class="tag confirmed">Confirmed</span> Generative AI · Legal · March 2026</div>
+      <h3>Court refers solicitor over AI-generated fake citations</h3>
+      <dl>
+        <dt>What happened</dt>
+        <dd>In a Supreme Court of Victoria matter, Justice Kristen Walker found seven cited cases did not exist and 12 quotations did not exist, at least in full. The solicitor did not respond to requests to explain, and was referred to the Legal Services Commissioner.</dd>
+        <dt>Confirmed by</dt>
+        <dd>The court's published decision, as reported by Lawyers Weekly.</dd>
+        <dt>Who's affected</dt>
+        <dd>The client (the application was dismissed) and the court, which had to check the material. It's one of a growing number of Australian cases with AI-generated false references.</dd>
+        <dt>Control that would have helped</dt>
+        <dd class="control">The judge put it plainly: AI output in court documents is not acceptable "unless the product of that use is independently and thoroughly verified." A required check of every citation by a person, before filing.</dd>
+        <dt>What to do on Monday</dt>
+        <dd>Anywhere AI drafts documents that leave your organisation (legal, tender, board, regulator), make a human check of every reference a required step, and record who did it.</dd>
+      </dl>
+      <p class="sources">Source:
+        <a href="https://www.lawyersweekly.com.au/sme-law/43930-disciplinary-referral-for-lawyer-caught-using-ai/">Lawyers Weekly, 11 March 2026</a>
+      </p>
+    </article>
+
+    <article class="card">
+      <div class="meta"><span class="tag confirmed">Confirmed</span> Generative AI · Consulting · Government · October 2025 (landmark case)</div>
+      <h3>Deloitte partially refunds government over AI errors in a report</h3>
+      <dl>
+        <dt>What happened</dt>
+        <dd>A Deloitte review for the Department of Employment and Workplace Relations, under a contract valued at about A$440,000, was found to contain a fabricated quote from a federal court judgment and references to research papers that don't exist. The department published a corrected version that disclosed the use of generative AI.</dd>
+        <dt>Confirmed by</dt>
+        <dd>The department, which said Deloitte "has confirmed some footnotes and references were incorrect". Deloitte refunded part of the fee, reported as over A$97,000.</dd>
+        <dt>Who's affected</dt>
+        <dd>The department and, indirectly, people affected by the welfare compliance system the review examined. The department says "the substance" of the review has been retained.</dd>
+        <dt>Control that would have helped</dt>
+        <dd class="control">Our analysis: a contract clause requiring suppliers to disclose AI use up front, and reference checking as part of accepting the deliverable.</dd>
+        <dt>What to do on Monday</dt>
+        <dd>Add AI-use disclosure and verification clauses to consultancy and supplier contracts. Spot-check references in any report you pay for before you sign it off.</dd>
+      </dl>
+      <p class="sources">Sources:
+        <a href="https://www.cfodive.com/news/deloitte-refunds-60k-report-ai-errors-australian-government-accounting/">CFO Dive, 21 October 2025</a>
+      </p>
+    </article>
+  </section>
+
+  <section id="watching">
+    <h2>Watching: reported, not yet confirmed in official text</h2>
+    <article class="card">
+      <div class="meta"><span class="tag watching">Watching</span> Regulation · November 2026</div>
+      <h3>A new AI safety regulator</h3>
+      <dl>
+        <dt>What's reported</dt>
+        <dd>Some reporting says a new targeted AI safety regulator will enforce the new reporting rules, working with the Australian AI Safety Institute.</dd>
+        <dt>Why it's not confirmed yet</dt>
+        <dd>The Prime Minister's release of 10 November 2026 doesn't mention a new regulator. We'll move this to Confirmed if an official source does.</dd>
+      </dl>
+      <p class="sources">Sources:
+        <a href="https://aljazeera.com/news/2026/11/10/australia-tightens-ai-oversight-rules-after-openai-government-breach">Al Jazeera</a>
+        <a href="https://labs.cloudsecurityalliance.org/research/csa-research-note-australia-ai-regulator-incident-reporting/">Cloud Security Alliance</a>
+      </p>
+    </article>
+  </section>
+
+  <section id="rules">
+    <h2>New rules</h2>
+    <article class="card">
+      <div class="meta"><span class="tag rule">Announced</span> AI incident reporting · 10 November 2026</div>
+      <h3>AI companies will have to report misaligned behaviour and cyber incidents</h3>
+      <dl>
+        <dt>What's announced</dt>
+        <dd>After the Medicare incident, a rapid review made 18 recommendations. The government said it "accepts the recommendations and has commenced work to implement them." One is "mandatory AI company reporting when it comes to misaligned behaviour or cyber incidents."</dd>
+        <dt>What's not known yet</dt>
+        <dd>Who reports to whom, what counts as an incident, and the deadlines. The release doesn't say.</dd>
+        <dt>What to do on Monday</dt>
+        <dd>Start a simple register of AI incidents and near misses, and ask your AI vendors how they'll meet the new reporting rules. Whatever the details turn out to be, you'll need both.</dd>
+      </dl>
+      <p class="sources">Source:
+        <a href="https://www.pm.gov.au/media/strengthening-australia-against-ai-driven-cyber-incidents">Prime Minister's media release, 10 November 2026</a>
+      </p>
+    </article>
+
+    <article class="card">
+      <div class="meta"><span class="tag rule">In force</span> Privacy Act · From 10 December 2026</div>
+      <h3>Privacy policies must now explain automated decision-making</h3>
+      <dl>
+        <dt>What changed</dt>
+        <dd>Under new Australian Privacy Principles 1.7 to 1.9, if a computer program makes, or substantially helps make, decisions that could significantly affect people, using their personal information, your privacy policy must say so.</dd>
+        <dt>Who it applies to</dt>
+        <dd>Organisations covered by the Privacy Act. Most relevant to financial services, healthcare, insurance, employment and government.</dd>
+        <dt>What it requires</dt>
+        <dd>The kinds of personal information used, and the kinds of decisions made by the program or that it substantially helps with. It's a transparency rule only.</dd>
+        <dt>What to do on Monday</dt>
+        <dd>List where AI or automated systems help decide things about customers or staff (credit, claims, hiring, eligibility). Check your privacy policy covers each one.</dd>
+      </dl>
+      <p class="sources">Source:
+        <a href="https://allens.com.au/insights-news/insights/2026/06/automated-decision-making-transparency-what-app-entities-need-to-know-about-the-app-1-amendments/">Allens, June 2026</a>
+      </p>
+    </article>
+  </section>
+
+  <section id="about">
+    <h2>About</h2>
+    <div class="card">
+      <p><strong>AI Watch AU</strong> is a free tracker run by Alan Howard, a cyber and AI governance, risk and compliance professional in Canberra. [Alan to add a line on experience.]</p>
+      <p><strong>How we work.</strong> Every entry links to its sources. "Confirmed" means an official or first-party source has confirmed it. "Watching" means credible reporting we haven't yet confirmed. "Control that would have helped" is our analysis, not a finding by any authority.</p>
+      <p><strong>Corrections.</strong> If something here is wrong, tell us and we'll fix it and note the change with a date.</p>
+      <p class="note">This is general information, not legal advice.</p>
+    </div>
+  </section>
+</main>
+
+<footer>
+  AI Watch AU · Independent and free · Not affiliated with any government agency or AI company.
+</footer>
+
+</body>
+</html>
