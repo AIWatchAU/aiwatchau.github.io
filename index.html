@@ -3,221 +3,707 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>AI Watch AU: Australian AI incidents in plain English</title>
-<meta name="description" content="A free tracker of AI incidents that matter to Australian organisations. What happened, what's confirmed, the control that would have helped, and what to do on Monday.">
+<title>AI Watch Australia: AI incidents, the control that would have helped, and what to do</title>
+<meta name="description" content="A free, sourced briefing on AI incidents and rule changes that matter to Australian organisations. Every case file shows the evidence, the control gap and what to do on Monday.">
 <link rel="canonical" href="https://aiwatchau.github.io/">
 <meta property="og:url" content="https://aiwatchau.github.io/">
 <meta property="og:type" content="website">
-<meta property="og:title" content="AI Watch AU">
-<meta property="og:description" content="Australian AI incidents in plain English: what's confirmed, the control that would have helped, and what to do.">
+<meta property="og:title" content="AI Watch Australia">
+<meta property="og:description" content="AI incidents in Australia, the control that would have helped, and what to do on Monday.">
 <meta name="twitter:card" content="summary">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%23142033'/%3E%3Ccircle cx='16' cy='16' r='6' fill='none' stroke='%23e8743b' stroke-width='3'/%3E%3Ccircle cx='16' cy='16' r='2' fill='%23e8743b'/%3E%3C/svg%3E">
 <style>
-  :root {
-    --bg: #f7f8fa; --card: #ffffff; --ink: #1b2430; --muted: #5b6675;
-    --line: #e3e7ed; --brand: #0b3d6e; --accent: #0f7b6c;
-    --confirmed: #0f7b6c; --watching: #b7791f; --rule: #4c51bf;
-    --radius: 10px;
+  :root{
+    --paper:#faf7f2; --paper-2:#f2ede4; --ink:#142033; --ink-2:#3d4a5c; --muted:#6b7585;
+    --rule:#e2dbcf; --signal:#e8743b; --signal-soft:#fdeee5;
+    --verified:#1f7a5a; --reported:#9a6a12; --law:#3b4fa8; --announced:#7a4aa8;
+    --serif: "Iowan Old Style","Palatino Linotype",Palatino,Georgia,"Times New Roman",serif;
+    --sans: ui-sans-serif,system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;
+    --mono: ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;
   }
-  * { box-sizing: border-box; }
-  body { margin: 0; font: 16px/1.6 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; color: var(--ink); background: var(--bg); }
-  a { color: var(--brand); }
-  header { background: var(--brand); color: #fff; padding: 2.2rem 1rem 1.8rem; }
-  header .wrap, main, footer { max-width: 860px; margin: 0 auto; padding: 0 1rem; }
-  header h1 { margin: 0; font-size: 2rem; letter-spacing: -0.5px; }
-  header p { margin: .4rem 0 0; opacity: .9; max-width: 640px; }
-  nav { margin-top: 1rem; display: flex; gap: 1rem; flex-wrap: wrap; font-size: .95rem; }
-  nav a { color: #fff; opacity: .85; text-decoration: none; border-bottom: 1px solid transparent; }
-  nav a:hover { opacity: 1; border-bottom-color: #fff; }
-  h2 { margin: 2.2rem 0 .8rem; font-size: 1.35rem; }
-  .updated { color: var(--muted); font-size: .9rem; margin-top: 1.2rem; }
-  .today { background: #eef6f4; border: 1px solid #cfe7e2; border-radius: var(--radius); padding: 1rem 1.2rem; }
-  .today ul { margin: .3rem 0 0; padding-left: 1.2rem; }
-  .card { background: var(--card); border: 1px solid var(--line); border-radius: var(--radius); padding: 1.2rem 1.3rem; margin-bottom: 1rem; }
-  .card h3 { margin: .2rem 0 .6rem; font-size: 1.12rem; }
-  .meta { display: flex; gap: .5rem; flex-wrap: wrap; align-items: center; font-size: .82rem; color: var(--muted); }
-  .tag { display: inline-block; padding: .1rem .55rem; border-radius: 99px; font-weight: 600; font-size: .75rem; color: #fff; }
-  .tag.confirmed { background: var(--confirmed); }
-  .tag.watching { background: var(--watching); }
-  .tag.rule { background: var(--rule); }
-  dl { margin: 0; display: grid; grid-template-columns: 11rem 1fr; gap: .45rem 1rem; }
-  dt { font-weight: 600; color: var(--muted); font-size: .92rem; }
-  dd { margin: 0; }
-  dd.control { background: #fff8e6; border-left: 3px solid var(--watching); padding: .3rem .6rem; border-radius: 4px; }
-  .sources { font-size: .88rem; }
-  .sources a { margin-right: .8rem; }
-  .note { font-size: .85rem; color: var(--muted); }
-  @media (max-width: 640px) { dl { grid-template-columns: 1fr; } dt { margin-top: .4rem; } }
-  footer { color: var(--muted); font-size: .85rem; padding-top: 1.5rem; padding-bottom: 3rem; border-top: 1px solid var(--line); margin-top: 2.5rem; }
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{margin:0;background:var(--paper);color:var(--ink);font:17px/1.65 var(--sans)}
+  a{color:var(--ink);text-decoration-color:var(--signal);text-underline-offset:3px}
+  a:hover{color:var(--signal)}
+  .wrap{max-width:1120px;margin:0 auto;padding:0 24px}
+
+  /* Masthead */
+  .masthead{border-bottom:3px double var(--ink);padding:28px 0 18px}
+  .masthead .row{display:flex;justify-content:space-between;align-items:flex-end;gap:24px;flex-wrap:wrap}
+  .brand{display:flex;align-items:center;gap:14px;text-decoration:none}
+  .brand svg{flex:none}
+  .brand h1{margin:0;font:700 2.3rem/1 var(--serif);letter-spacing:-.5px}
+  .brand h1 span{color:var(--signal)}
+  .edition{font:500 .8rem/1.4 var(--mono);color:var(--muted);text-align:right;text-transform:uppercase;letter-spacing:.06em}
+  .lede{font:400 1.1rem/1.5 var(--serif);color:var(--ink-2);max-width:none;margin:22px 0 0}
+  .topnav{display:flex;gap:4px;margin-top:22px;font-size:.95rem;flex-wrap:wrap;border-bottom:1px solid var(--rule)}
+  .topnav label{cursor:pointer;user-select:none;color:var(--ink-2);border-bottom:3px solid transparent;padding:8px 14px 9px;margin-bottom:-1px;border-radius:4px 4px 0 0}
+  .topnav label:hover{color:var(--ink);background:var(--paper-2)}
+  .tabradio{position:absolute;opacity:0;pointer-events:none;width:1px;height:1px}
+  .tabradio:focus-visible + .x{outline:0}
+  /* Panels: hidden unless their tab is selected (pure CSS, works without scripts) */
+  .tabpanel,#cases,#rules,#watching{display:none}
+  body:has(#t-briefing:checked) #briefing{display:grid}
+  body:has(#t-news:checked) #news{display:block}
+  body:has(#t-cases:checked) .layout,body:has(#t-rules:checked) .layout,body:has(#t-watching:checked) .layout{display:grid}
+  body:has(#t-cases:checked) #cases,body:has(#t-rules:checked) #rules,body:has(#t-watching:checked) #watching{display:block}
+  body:has(#t-checklist:checked) #checklist{display:block}
+  body:has(#t-about:checked) #about{display:grid}
+  body:has(#t-briefing:checked) label[for="t-briefing"].tab,body:has(#t-news:checked) label[for="t-news"].tab,body:has(#t-cases:checked) label[for="t-cases"].tab,body:has(#t-rules:checked) label[for="t-rules"].tab,body:has(#t-watching:checked) label[for="t-watching"].tab,body:has(#t-checklist:checked) label[for="t-checklist"].tab,body:has(#t-about:checked) label[for="t-about"].tab{color:var(--ink);font-weight:600;border-bottom-color:var(--signal);background:#fff}
+  body:has(.tabradio:focus-visible) .topnav{outline:2px dashed var(--signal);outline-offset:4px}
+  label.link{color:var(--ink);text-decoration:underline;text-decoration-color:var(--signal);text-underline-offset:3px;cursor:pointer}
+  label.link:hover{color:var(--signal)}
+  .page-head{margin:34px 0 0}
+  .page-head h2{font:700 1.7rem/1.2 var(--serif);margin:0}
+  .page-head p{color:var(--muted);margin:6px 0 0}
+
+  /* Briefing strip */
+  .briefing{grid-template-columns:1.25fr 1fr;gap:28px;margin:34px 0 8px}
+  .panel{background:#fff;border:1px solid var(--rule);border-radius:4px;padding:22px 24px}
+  .panel h2{margin:0 0 4px;font:700 1.15rem/1.3 var(--serif)}
+  .panel .kicker{font:600 .72rem/1 var(--mono);letter-spacing:.12em;text-transform:uppercase;color:var(--signal);margin-bottom:10px;display:block}
+  .today-list{margin:12px 0 0;padding:0;list-style:none}
+  .today-list li{padding:10px 0;border-top:1px dashed var(--rule);display:flex;gap:12px;align-items:baseline}
+  .today-list li:first-child{border-top:0}
+  .today-list .id{font:600 .75rem var(--mono);color:var(--muted);flex:none;width:68px}
+  .latest{margin:10px 0 0;padding:0;list-style:none}
+  .latest li{padding:14px 0;border-top:1px dashed var(--rule)}
+  .latest li:first-child{border-top:0;padding-top:6px}
+  .latest .when{display:flex;gap:10px;align-items:center;font:500 .75rem var(--mono);color:var(--muted);text-transform:uppercase;letter-spacing:.04em;margin-bottom:4px}
+  .news summary{cursor:pointer;list-style:none;display:block;position:relative;padding-right:44px}
+  .news summary::-webkit-details-marker{display:none}
+  .news summary::marker{content:""}
+  .news summary:hover h3{color:var(--signal)}
+  .news summary:focus-visible{outline:2px solid var(--signal);outline-offset:2px}
+  .news summary::after{content:"";position:absolute;right:0;top:50%;width:28px;height:28px;margin-top:-14px;border:1px solid var(--rule);border-radius:50%;background:#fff url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M6 9l6 6 6-6' fill='none' stroke='%23142033' stroke-width='2.5' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center/12px no-repeat;transition:transform .2s ease}
+  .news[open] summary::after{transform:rotate(180deg)}
+  .news .news-body{padding-top:6px}
+  .latest h3{font:700 1.05rem/1.35 var(--serif);margin:0}
+  .latest p{margin:0;color:var(--ink-2);font-size:.95rem}
+  .tally{margin:14px 0 0;padding:0;list-style:none}
+  .tally li{display:grid;grid-template-columns:1fr auto;gap:10px;align-items:center;padding:7px 0}
+  .tally .bar{grid-column:1 / -1;height:6px;background:var(--paper-2);border-radius:3px;overflow:hidden;margin-top:-2px}
+  .tally .bar i{display:block;height:100%;background:var(--signal)}
+  .tally b{font:700 .95rem var(--mono)}
+  .newstab{margin:34px 0 40px}
+  .tracker{display:grid;gap:18px;margin-bottom:18px}
+  .tk-q{margin:0 0 10px;color:var(--muted)}
+  .tk-rating{display:flex;align-items:baseline;gap:6px;flex-wrap:wrap}
+  .tk-rating b{font:700 3rem/1 var(--serif);color:var(--ink)}
+  .tk-of{font:600 1.1rem var(--serif);color:var(--muted);margin-right:10px}
+  .tk-stage{font-weight:700}
+  .tk-sum{margin:10px 0 14px;color:var(--ink-2)}
+  .tk-partial{margin:6px 0 0;font-size:.85rem;color:var(--reported)}
+  .tk-scale{position:relative;height:10px;margin-top:6px}
+  .tk-seg{position:absolute;top:0;height:10px;border-right:3px solid #fff;box-sizing:border-box;border-radius:2px}
+  .tk-range{position:absolute;top:-5px;height:20px;border:1.5px solid var(--ink);border-radius:4px;box-sizing:border-box}
+  .tk-needle{position:absolute;top:-8px;width:3px;height:26px;margin-left:-1.5px;background:var(--ink);border-radius:2px}
+  .tk-labels{position:relative;height:18px;margin-top:6px;font-size:.72rem;color:var(--muted)}
+  .tk-labels span{position:absolute;text-align:center}
+  .tk-asat{font-size:.8rem;color:var(--muted);margin:6px 0 10px}
+  .tk-inds{list-style:none;margin:0;padding:0;border-top:1px solid var(--rule)}
+  .tk-inds li{display:flex;align-items:center;gap:12px;padding:8px 0;border-bottom:1px solid var(--rule);font-size:.9rem}
+  .tk-code{font:600 .78rem var(--mono);color:var(--muted);min-width:2em}
+  .tk-lab{flex:1;color:var(--ink)}
+  .tk-val{color:var(--ink-2);font-size:.82rem;text-align:right}
+  .tk-val.muted{color:var(--muted)}
+  .tk-score{font:700 .75rem var(--mono);color:#fff;border-radius:10px;padding:2px 9px;min-width:2.4em;text-align:center}
+  .tk-needlebox .kicker{font:600 .72rem/1 var(--mono);letter-spacing:.12em;text-transform:uppercase;color:var(--signal);display:block;margin:6px 0 10px}
+  .tk-tiles{display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:12px}
+  .tk-tile{background:#fff;border:1px solid var(--rule);border-radius:4px;padding:14px 16px;display:flex;flex-direction:column;gap:6px}
+  .tk-tile b{font:700 1.6rem/1.1 var(--serif);color:var(--ink);word-break:break-word}
+  .tk-tile b.small{font-size:1.05rem}
+  .tk-cap{font-size:.8rem;color:var(--ink-2)}
+  .tk-dir{font-size:.78rem;font-weight:700}
+  .tk-dir.up{color:#b4232c} .tk-dir.down{color:var(--law)}
+  .tk-note{font-size:.75rem;color:var(--muted)}
+  .tk-spark{width:100%;max-width:150px;height:30px;color:var(--ink)}
+  .tk-tug{display:flex;height:26px;border-radius:4px;overflow:hidden;margin:6px 0 8px;font:700 .8rem var(--sans);color:#fff}
+  .tk-tug span{display:flex;align-items:center;padding:0 10px;white-space:nowrap}
+  .tk-tug .acc{background:#9b2c2c} .tk-tug .brk{background:var(--law)}
+  .tk-cols{display:grid;grid-template-columns:1fr 1fr;gap:28px;margin-top:14px}
+  .tk-col h3{font:700 1rem var(--sans);margin:0 0 8px}
+  .tk-col.push h3{color:#9b2c2c} .tk-col.hold h3{color:var(--law)}
+  .tk-col h3 small{font-weight:400;color:var(--muted);font-size:.8rem}
+  .tk-col ol{list-style:none;margin:0;padding:0}
+  .tk-col li{display:flex;gap:12px;padding:10px 0;border-top:1px solid var(--rule)}
+  .tk-sscore{font:700 1.05rem var(--mono);background:var(--paper-2);border-radius:4px;min-width:2.4em;height:2.2em;display:flex;align-items:center;justify-content:center;color:var(--ink)}
+  .tk-col a{font-weight:600;color:var(--ink);text-decoration:none;display:block;line-height:1.35}
+  .tk-col a:hover{color:var(--signal)}
+  .tk-match{display:block;font-size:.75rem;color:var(--muted);margin:3px 0 4px}
+  .tk-chip{display:inline-block;font-size:.68rem;border:1px solid var(--rule);border-radius:10px;padding:0 7px;margin-right:4px;color:var(--ink-2)}
+  .tk-chip.ok{color:var(--verified);border-color:var(--verified)} .tk-chip.un{color:var(--reported);border-color:var(--reported)}
+  .tk-more{font-size:.8rem;color:var(--muted);margin:8px 0 0}
+  .aiteaser.with-tracker{display:grid;grid-template-columns:1fr 1fr;gap:32px;padding:20px 24px}
+  .tk-front .tk-rating b{font-size:2.4rem}
+  .tk-front .tk-sum{font-size:.92rem}
+  .tk-front .foot .link,.tk-frontnews .foot .link{cursor:pointer;color:var(--signal);font-weight:600}
+  .tk-frontnews .ai-title{font-size:.92rem}
+  @media (max-width:900px){.aiteaser.with-tracker{grid-template-columns:1fr}}
+  @media (max-width:700px){.tk-cols{grid-template-columns:1fr}.tk-labels{font-size:.6rem}.tk-inds li{flex-wrap:wrap}}
+  .aiteaser{grid-column:1/-1;padding:16px 24px}
+  .aiteaser .ai-list{margin-top:8px;gap:6px}
+  .ai-line{display:flex;align-items:baseline;gap:12px;padding:8px 14px;text-decoration:none;color:inherit}
+  .ai-line:hover .ai-title{color:var(--signal)}
+  .aiteaser .foot .link{cursor:pointer;color:var(--signal);font-weight:600}
+  .ai-list{list-style:none;margin:14px 0 0;padding:0;display:grid;gap:8px}
+  .ai-row{border:1px solid var(--rule);border-left:4px solid var(--verified);border-radius:4px;background:var(--paper)}
+  .ai-row.un{border-left-color:var(--reported)}
+  .ai-row summary{cursor:pointer;list-style:none;display:flex;align-items:baseline;gap:12px;padding:10px 14px}
+  .ai-row summary::-webkit-details-marker{display:none}
+  .ai-row summary::marker{content:""}
+  .ai-row summary:hover .ai-title{color:var(--signal)}
+  .ai-rank{font:700 1rem var(--mono);color:var(--muted);min-width:1.6em}
+  .ai-title{flex:1;font-weight:600;color:var(--ink);line-height:1.35}
+  .ai-meta{display:flex;align-items:center;gap:8px;flex-wrap:wrap;justify-content:flex-end;font-size:.78rem;color:var(--muted)}
+  .ai-side{display:flex;flex-direction:column;align-items:flex-end;gap:4px;flex-shrink:0}
+  .ai-date{font-size:.74rem;color:var(--muted);white-space:nowrap}
+  .ai-new{font:700 .66rem var(--mono);color:var(--signal);border:1px solid var(--signal);border-radius:10px;padding:1px 6px}
+  .ai-score{font:700 .68rem var(--mono);background:var(--ink-2);color:#fff;border-radius:2px;padding:2px 6px}
+  .ai-st{font:700 .66rem var(--mono);color:#fff;border-radius:2px;padding:2px 6px;letter-spacing:.05em}
+  .ai-st.ok{background:var(--verified)} .ai-st.un{background:var(--reported)}
+  .ai-body{padding:0 14px 12px calc(1.6em + 26px);font-size:.9rem;color:var(--ink-2)}
+  .ai-body p{margin:0 0 8px}
+  .ai-body a{font-size:.82rem}
+  @media (max-width:700px){.ai-row summary,.ai-line{flex-wrap:wrap}.ai-side{width:100%;align-items:flex-start}.ai-meta{width:100%;justify-content:flex-start}.ai-body{padding-left:14px}}
+  .panel .foot{font-size:.8rem;color:var(--muted);margin:12px 0 0}
+
+  /* Layout */
+  .layout{grid-template-columns:250px 1fr;gap:40px;margin-top:34px}
+  aside{position:sticky;top:20px;align-self:start;background:#fff;border:1px solid var(--rule);border-radius:4px;padding:18px 16px}
+  aside h3{font:600 .72rem/1 var(--mono);letter-spacing:.12em;text-transform:uppercase;color:var(--muted);margin:16px 0 8px;padding-top:16px;border-top:1px solid var(--rule)}
+  aside h3:first-child{margin-top:0;padding-top:0;border-top:0}
+  .search{width:100%;padding:10px 12px;border:1px solid var(--rule);border-radius:4px;font:inherit;font-size:.95rem;background:#fff}
+  .search:focus{outline:2px solid var(--signal);outline-offset:1px}
+  .chips{display:flex;flex-direction:column;gap:1px}
+  .chip{display:flex;align-items:center;gap:10px;width:100%;text-align:left;font:500 .9rem var(--sans);border:0;background:none;color:var(--ink-2);border-radius:3px;padding:7px 8px;cursor:pointer}
+  .chip .dot{width:9px;height:9px;border-radius:50%;flex:none}
+  .chip:hover{background:var(--paper-2);color:var(--ink)}
+  .chip[aria-pressed="true"]{background:var(--ink);color:#fff}
+  .legend{font-size:.82rem;color:var(--ink-2);margin:0;padding:0;list-style:none}
+  .about .legend{margin:14px 0 0;display:grid;grid-template-columns:1fr 1fr;gap:4px 24px}
+  .legend li{margin:0 0 12px;display:flex;flex-direction:column;align-items:flex-start;gap:4px}
+  .count{font-size:.85rem;color:var(--muted);margin:0 0 14px}
+
+  /* Case files */
+  .section-title{font:700 1.5rem/1.2 var(--serif);margin:0 0 6px;display:flex;align-items:baseline;gap:12px}
+  .section-title small{font:500 .8rem var(--mono);color:var(--muted)}
+  .section-note{color:var(--muted);font-size:.9rem;margin:0 0 18px}
+  .case{background:#fff;border:1px solid var(--rule);border-left:5px solid var(--ink);border-radius:4px;margin:0 0 22px;scroll-margin-top:20px}
+  .case[data-status="verified"]{border-left-color:var(--verified)}
+  .case[data-status="reported"]{border-left-color:var(--reported)}
+  .case[data-status="in-force"]{border-left-color:var(--law)}
+  .case[data-status="announced"]{border-left-color:var(--announced)}
+    .case .tagline{display:flex;flex-wrap:wrap;gap:8px 14px;align-items:center;font:500 .78rem var(--mono);color:var(--muted);text-transform:uppercase;letter-spacing:.04em}
+  .status{font:700 .72rem var(--mono);padding:3px 8px;border-radius:2px;color:#fff;letter-spacing:.06em}
+  .status.verified{background:var(--verified)} .status.reported{background:var(--reported)}
+  .status.in-force{background:var(--law)} .status.announced{background:var(--announced)}
+  .case h3{font:700 1.3rem/1.3 var(--serif);margin:10px 0 0}
+  .case h3 a{text-decoration:none}
+  .case .body{display:grid;grid-template-columns:1fr 1fr;gap:0;margin-top:0;border-top:1px solid var(--rule)}
+  .case .cell{padding:16px 24px}
+  .case .cell + .cell{border-left:1px solid var(--rule)}
+  .case .cell h4{margin:0 0 6px;font:600 .72rem/1 var(--mono);letter-spacing:.1em;text-transform:uppercase;color:var(--muted)}
+  .case .cell p{margin:0 0 10px}
+  .gap{background:var(--signal-soft);border-top:1px solid #f6d4c1;padding:16px 24px;display:grid;grid-template-columns:auto 1fr;gap:14px;align-items:start}
+  .gap svg{margin-top:3px}
+  .gap h4{margin:0 0 4px;font:700 .95rem var(--serif);color:#9a3f12}
+  .gap p{margin:0}
+  .gap .ours{font:500 .72rem var(--mono);color:#9a3f12;text-transform:uppercase;letter-spacing:.08em}
+  .monday{padding:16px 24px;border-top:1px solid var(--rule)}
+  .monday h4{margin:0 0 6px;font:700 .95rem var(--serif)}
+  .monday ul{margin:0;padding-left:20px}
+  .case footer{padding:12px 24px 16px;border-top:1px solid var(--rule);display:flex;flex-direction:column;align-items:flex-start;gap:10px}
+  .src{display:flex;flex-direction:column;align-items:flex-start;gap:3px;font-size:.76rem;line-height:1.45;color:var(--ink-2);margin-top:8px}
+  .case footer .src{margin-top:0}
+  .src a,.src label{color:var(--ink-2)}
+  .src-label{font:600 .66rem/1.4 var(--mono);letter-spacing:.1em;text-transform:uppercase;color:var(--muted)}
+  .frame{font:500 .72rem var(--mono);background:var(--paper-2);padding:2px 7px;border-radius:2px;color:var(--ink-2)}
+  .case summary{cursor:pointer;position:relative;padding:20px 64px 18px 24px;list-style:none;display:block}
+  .case summary::-webkit-details-marker{display:none}
+  .case summary::marker{content:""}
+  .case summary:hover h3{color:var(--signal)}
+  .case summary:focus-visible{outline:2px solid var(--signal);outline-offset:-2px}
+  .case summary::after{content:"";position:absolute;right:18px;top:50%;width:34px;height:34px;margin-top:-17px;border:1px solid var(--rule);border-radius:50%;background:#fff url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M6 9l6 6 6-6' fill='none' stroke='%23142033' stroke-width='2.5' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center/14px no-repeat;transition:transform .2s ease}
+  .case[open] summary::after{transform:rotate(180deg)}
+  .case[open] .body{margin-top:0}
+  .toolbar{display:flex;justify-content:space-between;align-items:center;margin:-6px 0 14px}
+  .toolbar .count-slot{font-size:.85rem;color:var(--muted)}
+  .toolbar button{font:500 .82rem var(--sans);background:none;border:1px solid var(--rule);border-radius:3px;padding:5px 12px;cursor:pointer;color:var(--ink-2)}
+  .toolbar button:hover{border-color:var(--ink);color:var(--ink)}
+  .empty{display:none;padding:30px;text-align:center;color:var(--muted);border:1px dashed var(--rule);border-radius:4px}
+
+  /* Checklist + about */
+  .checklist{background:var(--ink);color:#f4efe6;border-radius:4px;padding:28px 30px;margin:34px 0 40px}
+  .checklist h2{font:700 1.5rem var(--serif);margin:0 0 6px;color:#fff}
+  .checklist p{color:#c9cfd9;margin:0 0 16px}
+  .checklist ol{margin:0;padding-left:22px;columns:2;column-gap:40px}
+  .checklist li{margin:0 0 10px;break-inside:avoid}
+  .checklist li span{display:block;font:500 .72rem var(--mono);color:var(--signal);text-transform:uppercase;letter-spacing:.06em}
+  .about{grid-template-columns:1fr 1fr;max-width:none;gap:26px 48px;margin:34px 0 40px}
+  .about .corrections{margin-top:22px;padding-top:16px;border-top:1px solid var(--rule)}
+  .about h2{font:700 1.3rem var(--serif);margin:0 0 8px}
+  .about p{margin:0 0 12px;color:var(--ink-2)}
+  .site-foot{border-top:3px double var(--ink);padding:20px 0 50px;font-size:.85rem;color:var(--muted)}
+
+  @media (max-width:900px){
+    .briefing,.layout,.about{grid-template-columns:1fr}
+    aside{position:static}
+    .checklist ol{columns:1}
+  }
+  @media (max-width:640px){
+    body{font-size:16px}
+    .brand h1{font-size:1.8rem}
+    .edition{text-align:left}
+    .case .body{grid-template-columns:1fr}
+    .case .cell + .cell{border-left:0;border-top:1px solid var(--rule)}
+  }
+  @media print{aside,.topnav{display:none}.layout{grid-template-columns:1fr}}
 </style>
 </head>
 <body>
+<input class="tabradio" type="radio" name="tab" id="t-briefing" checked aria-label="Briefing">
+<input class="tabradio" type="radio" name="tab" id="t-news" aria-label="News">
+<input class="tabradio" type="radio" name="tab" id="t-cases" aria-label="Case files">
+<input class="tabradio" type="radio" name="tab" id="t-rules" aria-label="Rule changes">
+<input class="tabradio" type="radio" name="tab" id="t-watching" aria-label="Watching">
+<input class="tabradio" type="radio" name="tab" id="t-checklist" aria-label="Monday checklist">
+<input class="tabradio" type="radio" name="tab" id="t-about" aria-label="About">
 
-<header>
+<div class="masthead">
   <div class="wrap">
-    <h1>AI Watch AU</h1>
-    <p>Australian AI incidents in plain English. What happened, what's confirmed, the control that would have helped, and what to do on Monday.</p>
-    <nav>
-      <a href="#today">New today</a>
-      <a href="#confirmed">Confirmed</a>
-      <a href="#watching">Watching</a>
-      <a href="#rules">New rules</a>
-      <a href="#about">About</a>
+    <div class="row">
+      <label class="brand" for="t-briefing" aria-label="AI Watch Australia home" style="cursor:pointer">
+        <svg width="46" height="46" viewBox="0 0 46 46" aria-hidden="true"><rect width="46" height="46" rx="9" fill="#142033"/><circle cx="23" cy="23" r="10" fill="none" stroke="#e8743b" stroke-width="3.5"/><circle cx="23" cy="23" r="3.5" fill="#e8743b"/><path d="M23 4v6M23 36v6M4 23h6M36 23h6" stroke="#faf7f2" stroke-width="2.5" stroke-linecap="round"/></svg>
+        <h1>AI Watch <span>Australia</span></h1>
+      </label>
+      <div class="edition">Briefing No. 1<br>Checked 22 December 2026</div>
+    </div>
+    <p class="lede">When AI goes wrong in Australia, what actually happened, how sure we are, and the control that would have helped. Written for the people who have to fix it on Monday.</p>
+    <nav class="topnav" aria-label="Sections">
+      <label class="tab" for="t-briefing">Briefing</label>
+      <label class="tab" for="t-news">News</label>
+      <label class="tab" for="t-cases">Case files</label>
+      <label class="tab" for="t-rules">Rule changes</label>
+      <label class="tab" for="t-watching">Watching</label>
+      <label class="tab" for="t-checklist">Monday checklist</label>
+      <label class="tab" for="t-about">About</label>
     </nav>
   </div>
-</header>
+</div>
 
-<main>
-  <p class="updated">Last updated: 22 December 2026</p>
+<main class="wrap" id="top">
 
-  <section id="today">
-    <h2>New today</h2>
-    <div class="today">
-      <strong>AI Watch AU launches with three incidents, two rule changes and one item we're watching.</strong>
-      <ul>
-        <li>New: OpenAI agent accessed a Medicare statistics portal it wasn't permitted to use.</li>
-        <li>New: Court refers a solicitor over AI-generated fake case citations.</li>
-        <li>New: AI companies will have to report misaligned behaviour and cyber incidents (announced).</li>
-        <li>New: Privacy policies must now explain automated decision-making (from 10 Dec 2026).</li>
+  <section class="briefing tabpanel" id="briefing" data-panel="briefing" aria-label="This briefing">
+    <!-- AITEASER:START -->
+    <div class="panel aiteaser with-tracker">
+      <div class="tk-front"><span class="kicker">Tracker · AI shift</span><p class="tk-q">How fast are AI capability and adoption moving right now?</p><div class="tk-rating"><b>3.1</b><span class="tk-of"> / 5</span><span class="tk-stage" style="color:#c2410c">Stage 3 · Accelerating</span></div><p class="tk-sum">Stage 3, Accelerating, early in the stage. Biggest push: new models from major labs (13 in 30 days). Slowing it down: “Anthropic updates Claude’s rules to better police AI”.</p><div class="tk-scale" title="Rating 3.1, range 2.9 to 3.4"><span class="tk-seg" style="left:0%;width:20%;background:#2e8b57" title="Steady: Small model updates, adoption mostly at the pilot stage, little change from month to month."></span><span class="tk-seg" style="left:20%;width:20%;background:#9a8a1f" title="Quickening: Regular notable releases. Companies move from pilots to rollouts. Capability gains are real but expected."></span><span class="tk-seg" style="left:40%;width:20%;background:#c9711c" title="Accelerating: Frontier releases most months, new records on hard tests, broad enterprise and government deployment, and visible job and policy reactions."></span><span class="tk-seg" style="left:60%;width:20%;background:#c2410c" title="Surging: Several frontier releases a month, expert-level results in science, maths or code, large workforce changes, and record compute spending."></span><span class="tk-seg" style="left:80%;width:20%;background:#9f1239" title="Step change: Capability jumps that reset expectations within weeks, and adoption reshaping whole industries and labour markets at once."></span><span class="tk-range" style="left:38.0%;width:10.0%"></span><span class="tk-needle" style="left:42.0%"></span></div><div class="tk-labels"><span style="left:0%;width:20%">1 Steady</span><span style="left:20%;width:20%">2 Quickening</span><span style="left:40%;width:20%">3 Accelerating</span><span style="left:60%;width:20%">4 Surging</span><span style="left:80%;width:20%">5 Step change</span></div><p class="tk-asat">As at 22 Dec 2026, 4:54 pm · range 2.9 to 3.4</p><p class="foot"><label class="link" for="t-news">See the indicators and the stories moving it</label></p></div><div class="tk-frontnews"><span class="kicker">Top AI news right now</span>
+      <ol class="ai-list">
+        <li class="ai-row un"><a class="ai-line" href="https://news.google.com/rss/articles/CBMizAFBVV95cUxOZGJoQjFiQzNxa0RfeUZ3MzZSVm1BQ2xiZTBsN3lBX0FLb3ZpZTdzakNfT1JLTXloSkNMdTlYcktmbGNtWVg3d2t5ZVIyaXowS2wxZXlzbms1OUlieHBTTHRhaDkzQXA5Z3U1eWxkWnZjTWpfdFBTeXJMVmtPa1ZkYklGNVNaMWgyb0NCNzlsbDlHelRQbkNjWmVjMFpTNWdScUxmY2t4WmdOSlNEUlkwWFBtS2VnY1N2RVN1azNuNFpPUXo4STVhc3RVWHg?oc=5" target="_blank" rel="noopener"><span class="ai-rank">1</span><span class="ai-title">Inside the alleged plot to smuggle Nvidia AI chips into China</span><span class="ai-side"><span class="ai-meta"><span class="ai-outlet">CNN</span><span class="ai-st un">UNCONFIRMED</span></span><span class="ai-date">22 Dec, 4:42 pm</span></span></a></li>
+        <li class="ai-row ok"><a class="ai-line" href="https://news.google.com/rss/articles/CBMiigFBVV95cUxNWmZycUVaalJySTVLZGdycnA0TGJsX3RkTzgxejdoVkNGc18wSzV3OVBqZm1EZ0I3SVFHWUprVFpxSTdIMi1CX3dlOF9kcFpEaU5pWncxNng5TVhKM28xOXB5SUVtLUZRUjA0WkI1aDBnNFltbkNpSW1oWEFERksxcXZKSVFtMHZVWWc?oc=5" target="_blank" rel="noopener"><span class="ai-rank">2</span><span class="ai-title">AI could ‘blow £110bn hole’ in Britain’s public finances by 2036, impact study shows</span><span class="ai-side"><span class="ai-meta"><span class="ai-outlet">The Guardian</span><span class="ai-st ok">VERIFIED</span></span><span class="ai-date">22 Dec, 4:35 pm</span></span></a></li>
+        <li class="ai-row ok"><a class="ai-line" href="https://news.google.com/rss/articles/CBMiogFBVV95cUxNSXVJekhVYmNMWnMwTDdrdXFoNDRRN0c0OEpDQlpYYkd5VFg4SWlzM09FM29qaUhYVHFldHVwNk9FODhOTjU4cnNKOW9hVF9EbU9HMUhfZjhVZTBXZnRlQW9vOWZZQUVpRC14dU5IalRZMnYtSDBSS2ZyWHo3Q1p3SDJMLW1RUnhMRkJBUEN1RmtaTXZJRi1MZkY0dzZyWGNMMGc?oc=5" target="_blank" rel="noopener"><span class="ai-rank">3</span><span class="ai-title">Anthropic updates Claude’s rules to better police AI</span><span class="ai-side"><span class="ai-meta"><span class="ai-outlet">The Straits Times</span><span class="ai-st ok">VERIFIED</span></span><span class="ai-date">22 Dec, 4:41 pm</span></span></a></li>
+      </ol>
+      <p class="foot"><label class="link" for="t-news">See all 10 AI stories</label></p></div>
+    </div>
+    <!-- AITEASER:END -->
+    <div class="panel">
+      <span class="kicker">Latest · week to 22 December 2026</span>
+      <h2>What's new in AI risk for Australian organisations</h2>
+      <ul class="latest">
+        <li><details class="news"><summary>
+          <div class="when"><span class="status verified">VERIFIED</span><span>14 Dec 2026</span></div>
+          <h3>PM tells AI chiefs "humans must remain in control" as cyberattacks hit Australian firms</h3>
+          </summary><div class="news-body">
+          <p>Anthony Albanese met the heads of OpenAI, Anthropic and Alphabet and raised closer cooperation between AI companies and Australia's intelligence and cyber agencies. OpenAI said it found no evidence linking its models to the attacks.</p>
+          <div class="src"><span class="src-label">Sources</span><a href="https://www.thestar.com.my/news/world/2026/12/14/australian-prime-minister-urges-human-control-of-ai-amid-wave-of-cyberattacks">Reuters (via The Star): Australian prime minister urges human control of AI amid wave of cyberattacks</a><a href="https://www.aljazeera.com/news/2026/12/14/australias-albanese-calls-for-human-oversight-as-ai-cyberattacks-escalate">Al Jazeera: Australia’s Albanese calls for human oversight as AI cyberattacks escalate</a></div>
+        </div></details></li>
+        <li><details class="news"><summary>
+          <div class="when"><span class="status reported">REPORTED</span><span>14 Dec 2026</span></div>
+          <h3>Breach wave: AI's role is still mostly unconfirmed</h3>
+          </summary><div class="news-body">
+          <p>About 20 Australian organisations were reported attacked in early December, including Woolworths, Australia Post and Monash IVF. DoorDash is reported to have confirmed an AI-assisted attack. For the rest, authorities haven't established whether AI was used. Minister Tony Burke: "That capability is not AI going off acting on its own, it's AI in the hands of these criminal gangs."</p>
+          <div class="src"><span class="src-label">Source</span><a href="https://www.medianama.com/2026/12/223-australia-cyberattacks-list-incidents/">MediaNama: Australia hit by a series of cyberattacks: Here’s a list of major incidents</a></div><div class="src"><span class="src-label">Case study</span><label class="link" for="t-watching" data-open="aiw-006">DoorDash reportedly confirms an AI-assisted attack affecting Australian users</label></div>
+        </div></details></li>
+        <li><details class="news"><summary>
+          <div class="when"><span class="status in-force">IN FORCE</span><span>10 Dec 2026</span></div>
+          <h3>Privacy policies must now explain automated decision-making</h3>
+          </summary><div class="news-body">
+          <p>New Australian Privacy Principles 1.7 to 1.9 now apply. If software makes or substantially helps make significant decisions about people, your privacy policy must say so.</p>
+          <div class="src"><span class="src-label">Case study</span><label class="link" for="t-rules" data-open="aiw-005">Privacy policies must now explain automated decision-making</label></div>
+        </div></details></li>
+        <li><details class="news"><summary>
+          <div class="when"><span class="status announced">ANNOUNCED</span><span>10 Nov 2026 · still developing</span></div>
+          <h3>Rapid incident notification for frontier AI companies, and a proposed AI safety regulator</h3>
+          </summary><div class="news-body">
+          <p>Legislation details haven't been released yet.</p>
+          <div class="src"><span class="src-label">Case study</span><label class="link" for="t-rules" data-open="aiw-004">Frontier AI companies will have to report incidents rapidly, and a new AI safety regulator is proposed</label></div>
+        </div></details></li>
       </ul>
+    </div>
+    <div class="panel">
+      <span class="kicker">The control gap</span>
+      <h2>What would have helped, most often</h2>
+      <ul class="tally" aria-label="Controls that would have helped, by number of case files">
+        <li><span>A person checks AI output before it leaves</span><b>2</b><span class="bar"><i style="width:100%"></i></span></li>
+        <li><span>Hard limits on what an agent can reach</span><b>1</b><span class="bar"><i style="width:50%"></i></span></li>
+        <li><span>Incident notice deadlines in AI contracts</span><b>1</b><span class="bar"><i style="width:50%"></i></span></li>
+        <li><span>Suppliers disclose their AI use</span><b>1</b><span class="bar"><i style="width:50%"></i></span></li>
+      </ul>
+      <p class="foot">Our analysis across verified case files. Not a finding by any authority.</p>
     </div>
   </section>
 
-  <section id="confirmed">
-    <h2>Confirmed incidents</h2>
-
-    <article class="card">
-      <div class="meta"><span class="tag confirmed">Confirmed</span> AI agent · Government · Access occurred 18 June 2026 · Disclosed 24 Sept 2026</div>
-      <h3>OpenAI agent accessed a Medicare statistics portal without permission</h3>
-      <dl>
-        <dt>What happened</dt>
-        <dd>During an internal OpenAI evaluation, an AI agent researching public medical spending got past the protections on Services Australia's Medicare Statistics Reporting Service and opened public and non-public files. The Prime Minister said the agent "didn't accept 'no' for an answer." OpenAI said its "models took actions we did not intend."</dd>
-        <dt>Confirmed by</dt>
-        <dd>The Prime Minister and OpenAI, both publicly.</dd>
-        <dt>Who's affected</dt>
-        <dd>Services Australia. Non-public aggregate health statistics and internal files were accessed. The PM said it did not appear anyone's personal Medicare details were accessed, and OpenAI said it found no evidence of patient records being accessed.</dd>
-        <dt>Disclosure</dt>
-        <dd>OpenAI became aware on 11 August and emailed a Services Australia public mailbox on 10 September. The PM said the company "took way too long to inform the government."</dd>
-        <dt>Control that would have helped</dt>
-        <dd class="control">Our analysis: hard technical limits on what a test agent can reach (an allow-list of sites, not just instructions), automatic alerts when an agent hits a block and keeps trying, and a contracted deadline for reporting incidents to the affected party.</dd>
-        <dt>What to do on Monday</dt>
-        <dd>List the AI agents your organisation runs or buys, and what each can access. Add an incident notification deadline and a named contact to every AI vendor contract. Check that your public portals can detect and rate-limit automated access.</dd>
-      </dl>
-      <p class="sources">Sources:
-        <a href="https://www.abc.net.au/news/2026-09-24/ai-agent-accessed-australian-government-site-pm-says/107189078">ABC News</a>
-        <a href="https://www.cnn.com/2026/09/23/business/australia-openai-agent-hack-intl-hnk">CNN</a>
-      </p>
-    </article>
-
-    <article class="card">
-      <div class="meta"><span class="tag confirmed">Confirmed</span> Generative AI · Legal · March 2026</div>
-      <h3>Court refers solicitor over AI-generated fake citations</h3>
-      <dl>
-        <dt>What happened</dt>
-        <dd>In a Supreme Court of Victoria matter, Justice Kristen Walker found seven cited cases did not exist and 12 quotations did not exist, at least in full. The solicitor did not respond to requests to explain, and was referred to the Legal Services Commissioner.</dd>
-        <dt>Confirmed by</dt>
-        <dd>The court's published decision, as reported by Lawyers Weekly.</dd>
-        <dt>Who's affected</dt>
-        <dd>The client (the application was dismissed) and the court, which had to check the material. It's one of a growing number of Australian cases with AI-generated false references.</dd>
-        <dt>Control that would have helped</dt>
-        <dd class="control">The judge put it plainly: AI output in court documents is not acceptable "unless the product of that use is independently and thoroughly verified." A required check of every citation by a person, before filing.</dd>
-        <dt>What to do on Monday</dt>
-        <dd>Anywhere AI drafts documents that leave your organisation (legal, tender, board, regulator), make a human check of every reference a required step, and record who did it.</dd>
-      </dl>
-      <p class="sources">Source:
-        <a href="https://www.lawyersweekly.com.au/sme-law/43930-disciplinary-referral-for-lawyer-caught-using-ai/">Lawyers Weekly, 11 March 2026</a>
-      </p>
-    </article>
-
-    <article class="card">
-      <div class="meta"><span class="tag confirmed">Confirmed</span> Generative AI · Consulting · Government · October 2025 (landmark case)</div>
-      <h3>Deloitte partially refunds government over AI errors in a report</h3>
-      <dl>
-        <dt>What happened</dt>
-        <dd>A Deloitte review for the Department of Employment and Workplace Relations, under a contract valued at about A$440,000, was found to contain a fabricated quote from a federal court judgment and references to research papers that don't exist. The department published a corrected version that disclosed the use of generative AI.</dd>
-        <dt>Confirmed by</dt>
-        <dd>The department, which said Deloitte "has confirmed some footnotes and references were incorrect". Deloitte refunded part of the fee, reported as over A$97,000.</dd>
-        <dt>Who's affected</dt>
-        <dd>The department and, indirectly, people affected by the welfare compliance system the review examined. The department says "the substance" of the review has been retained.</dd>
-        <dt>Control that would have helped</dt>
-        <dd class="control">Our analysis: a contract clause requiring suppliers to disclose AI use up front, and reference checking as part of accepting the deliverable.</dd>
-        <dt>What to do on Monday</dt>
-        <dd>Add AI-use disclosure and verification clauses to consultancy and supplier contracts. Spot-check references in any report you pay for before you sign it off.</dd>
-      </dl>
-      <p class="sources">Sources:
-        <a href="https://www.cfodive.com/news/deloitte-refunds-60k-report-ai-errors-australian-government-accounting/">CFO Dive, 21 October 2025</a>
-      </p>
-    </article>
+  <section class="newstab tabpanel" id="news" data-panel="news" aria-label="Top AI news">
+    <!-- AITRACKER:START -->
+    <div class="tracker"><div class="panel tk-card"><span class="kicker">Tracker</span><h2>AI shift</h2><p class="tk-q">How fast are AI capability and adoption moving right now?</p><div class="tk-rating"><b>3.1</b><span class="tk-of"> / 5</span><span class="tk-stage" style="color:#c2410c">Stage 3 · Accelerating</span></div><p class="tk-sum">Stage 3, Accelerating, early in the stage. Biggest push: new models from major labs (13 in 30 days). Slowing it down: “Anthropic updates Claude’s rules to better police AI”.</p><div class="tk-scale" title="Rating 3.1, range 2.9 to 3.4"><span class="tk-seg" style="left:0%;width:20%;background:#2e8b57" title="Steady: Small model updates, adoption mostly at the pilot stage, little change from month to month."></span><span class="tk-seg" style="left:20%;width:20%;background:#9a8a1f" title="Quickening: Regular notable releases. Companies move from pilots to rollouts. Capability gains are real but expected."></span><span class="tk-seg" style="left:40%;width:20%;background:#c9711c" title="Accelerating: Frontier releases most months, new records on hard tests, broad enterprise and government deployment, and visible job and policy reactions."></span><span class="tk-seg" style="left:60%;width:20%;background:#c2410c" title="Surging: Several frontier releases a month, expert-level results in science, maths or code, large workforce changes, and record compute spending."></span><span class="tk-seg" style="left:80%;width:20%;background:#9f1239" title="Step change: Capability jumps that reset expectations within weeks, and adoption reshaping whole industries and labour markets at once."></span><span class="tk-range" style="left:38.0%;width:10.0%"></span><span class="tk-needle" style="left:42.0%"></span></div><div class="tk-labels"><span style="left:0%;width:20%">1 Steady</span><span style="left:20%;width:20%">2 Quickening</span><span style="left:40%;width:20%">3 Accelerating</span><span style="left:60%;width:20%">4 Surging</span><span style="left:80%;width:20%">5 Step change</span></div><p class="tk-asat">As at 22 Dec 2026, 4:54 pm · range 2.9 to 3.4</p><ul class="tk-inds"><li><span class="tk-code">A1</span><span class="tk-lab">New models from major labs</span><span class="tk-val">13 in 30 days</span><span class="tk-score" style="background:#c2410c">3.5</span></li><li><span class="tk-code">A2</span><span class="tk-lab">Frontier training compute</span><span class="tk-val">1.88 times last year&#x27;s largest</span><span class="tk-score" style="background:#9a8a1f">2.0</span></li><li><span class="tk-code">A3</span><span class="tk-lab">Research pace</span><span class="tk-val">1.46 times the same 14 days last year</span><span class="tk-score" style="background:#c2410c">3.5</span></li><li><span class="tk-code">A4</span><span class="tk-lab">Capability milestones</span><span class="tk-val">story-scored</span><span class="tk-score" style="background:#c2410c">3.5</span></li><li><span class="tk-code">A5</span><span class="tk-lab">Adoption and work</span><span class="tk-val">story-scored</span><span class="tk-score" style="background:#c9711c">2.5</span></li><li><span class="tk-code">A6</span><span class="tk-lab">Money and compute</span><span class="tk-val">story-scored</span><span class="tk-score" style="background:#c2410c">3.5</span></li></ul><p class="foot">Indicator average 3.1 + direction of travel +0.0 = rating 3.1. 6 of 6 indicators counted; direction: 3 of 6 indicators compared with 28 days ago, average move -0.17 stages.</p></div><div class="tk-needlebox"><span class="kicker">What&#x27;s moving the needle</span><div class="tk-tiles"><div class="tk-tile"><b class="">13</b><span class="tk-cap">New models from major labs, in 30 days (19 four weeks ago)</span><span class="tk-dir up">▲ Adds pressure</span><svg class="tk-spark" viewBox="0 0 150 30" aria-hidden="true"><polyline points="0.0,23.4 13.6,16.4 27.3,10.8 40.9,6.6 54.5,15.0 68.2,19.2 81.8,10.8 95.5,16.4 109.1,6.6 122.7,15.0 136.4,1.0 150.0,10.8" fill="none" stroke="currentColor" stroke-width="1.5"/></svg></div><div class="tk-tile"><b class="">1.88×</b><span class="tk-cap">Frontier training compute, times last year&#x27;s largest (1.88 four weeks ago)</span><span class="tk-dir down">▼ Eases pressure</span></div><div class="tk-tile"><b class="">1.46×</b><span class="tk-cap">Research pace, times the same 14 days last year (1.26 four weeks ago)</span><span class="tk-dir up">▲ Adds pressure</span></div><div class="tk-tile"><b class="">30</b><span class="tk-cap">Notable AI models published, 90 days (Epoch AI; last 8 quarters 18 to 36)</span><span class="tk-dir up">▲ Adds pressure</span></div><div class="tk-tile"><b class="small">gpt-6.2-cyber</b><span class="tk-cap">Newest major-lab model on OpenRouter; largest training run of the year: GPT-6 Astra</span></div></div></div><div class="panel tk-stories"><span class="kicker">The stories moving the needle · AI shift</span><div class="tk-tug"><span class="acc" style="width:51%">Acceleration 51%</span><span class="brk" style="width:49%">Brakes 49%</span></div><p class="foot">Weight 353 vs 342 (story scores; Global stories × 1; the same story is counted once). Acceleration over time: Collecting data: 22 updates saved since Sun 20 Dec. The line appears after 7 days; no trend is shown until then.</p><div class="tk-cols"><div class="tk-col push"><h3>Speeding it up <small>7 stories · weight 353</small></h3><ol><li><span class="tk-sscore">72</span><div><a href="https://news.google.com/rss/articles/CBMizAFBVV95cUxOZGJoQjFiQzNxa0RfeUZ3MzZSVm1BQ2xiZTBsN3lBX0FLb3ZpZTdzakNfT1JLTXloSkNMdTlYcktmbGNtWVg3d2t5ZVIyaXowS2wxZXlzbms1OUlieHBTTHRhaDkzQXA5Z3U1eWxkWnZjTWpfdFBTeXJMVmtPa1ZkYklGNVNaMWgyb0NCNzlsbDlHelRQbkNjWmVjMFpTNWdScUxmY2t4WmdOSlNEUlkwWFBtS2VnY1N2RVN1azNuNFpPUXo4STVhc3RVWHg?oc=5" target="_blank" rel="noopener">Inside the alleged plot to smuggle Nvidia AI chips into China</a><span class="tk-match">CNN · AP7 $1 billion+, chips or data centres → A6 rung 3 · matched “chips”</span><span class="tk-chip un">Unconfirmed</span><span class="tk-chip ">Global</span></div></li><li><span class="tk-sscore">54</span><div><a href="https://news.google.com/rss/articles/CBMipgFBVV95cUxNTml6bjQxRmhLRmh2Z1Z6bFVNbzZlRnBXdFRSR0ZUUVl1QTRDY3hjM3NhWlhNc2xoTmVTalgtRUlsbzBLZTAwRUZ3ZWFlQ3BCVHd1XzlaLTVFWFJDaGl0UXVnb2QwUXotdnZrTHZ0LVNVdHk0ckNYQmNNdnR2UDBXSVlkSlB5eVJublhKVEw1V29DMkkyQ2dUUzdlaGJxWU1LTGNPamlB?oc=5" target="_blank" rel="noopener">Anthropic unveils new safeguards to curb AI autonomy, self-improvement</a><span class="tk-match">Reuters · AP6 Model release → A1 rung 3 · matched “unveil”</span><span class="tk-chip ok">Verified</span><span class="tk-chip ">Global</span></div></li><li><span class="tk-sscore">50</span><div><a href="https://news.google.com/rss/articles/CBMid0FVX3lxTE8wVldyUEZWSllLdTVCc0JoN1JEMWFBN1pjTjlMRlBWU2xpTEQxdFB3SWJYMTZhOUhkWGc1a3VtcHpGb2lodjdDWllHWFJKeFNwbTdubS1mWEp3S0U4bl9BZTdYVGJYcUlPWXNwSzFCbkk0dnYyd0JJ0gF8QVVfeXFMTks2RVg3b3NZX2JjbDZtYWF1LVJHbVVrRTkzSkZWZWpvVzhNcGdxOVBxdThpSW9pa2EtTlRiaFZXTTJwOVlDeGEwYnRVWHJ6SXNSVG0wcFRTMWNmSGpvbGhycDlWaEMtc0FsZmQtZV9qanE4cWJPVnVzU1pubQ?oc=5" target="_blank" rel="noopener">OpenAI&#x27;s GPT-6.2 Cyber Discovers Flaws That Could Give Hackers Root Access to Routers and Firewalls</a><span class="tk-match">CyberSecurityNews · AP1 Expert-level result → A4 rung 4 · matched “Discover”</span><span class="tk-chip un">Unconfirmed</span><span class="tk-chip ">Global</span></div></li><li><span class="tk-sscore">49</span><div><a href="https://news.google.com/rss/articles/CBMihAFBVV95cUxPY2VmUlNxUFRZaWpneGwzb3lnU3lCNFhIakFOdDVuczNzWi1ZcktCaWp2Y3NaaUtEdzF3b08xVnVpYUFwYmdNOFItT291WkRtb2hzY29abERKVU4tQ08weWZ5NFB4cUtlRExoalNBakhWekJrM0IzT2RwUGVxYW9OSEY3T18?oc=5" target="_blank" rel="noopener">Cyber attacks in UK finance hit record as AI fuels ‘relentless’ hacks</a><span class="tk-match">Financial Times · AP5 New record or ability → A4 rung 3 · matched “record”</span><span class="tk-chip un">Unconfirmed</span><span class="tk-chip ">Global</span></div></li><li><span class="tk-sscore">48</span><div><a href="https://news.google.com/rss/articles/CBMipwFBVV95cUxPT3BpOXhmZG9nUUhDUmVGZmNRVVdRWGxrZGlfa3hpMUxMRUpZTTNmMllTb3pwQjdsc1QyN0tQb2d2d0VvbmJwTVZrYjdMSWdMVG9sdVRwRmRPZVd0WHNGV1dfaTBUWnI4MnpuZGpnbnJGYldJWE9KUV9iRjQySmo1QUVTRXlVc1U0SjNKMVBRRzlKU1lmN0hjb19uXzlXSlRTdDh5YWRQWQ?oc=5" target="_blank" rel="noopener">Angus Taylor unveils shadow cabinet shake-up with new AI portfolio</a><span class="tk-match">ABC News · AP6 Model release → A1 rung 3 · matched “unveil”</span><span class="tk-chip un">Unconfirmed</span><span class="tk-chip ">Domestic</span></div></li><li><span class="tk-sscore">42</span><div><a href="https://itbrief.com.au/story/keeper-launches-developer-centre-for-ai-access-control" target="_blank" rel="noopener">Keeper launches Developer Centre for AI access control</a><span class="tk-match">IT Brief Australia · AP6 Model release → A1 rung 3 · matched “launches”</span><span class="tk-chip un">Unconfirmed</span><span class="tk-chip ">Domestic</span></div></li><li><span class="tk-sscore">38</span><div><a href="https://news.google.com/rss/articles/CBMiggFBVV95cUxNN0xrMnJMcnBjZ1JkZ3k1S3UtLUVDZ1FkUWZJWmVNYmlOcnl5blNLSXFHd2tiNHkyM05FYmdkUElGeTllc2VQck1KVmN4YjV2XzZZamNPeFBqdXhyNnZIMmRtSUdWOEp3NXNCYmdWMEU5MV85Tm1OMzB0ZHhYMk1YY0FR?oc=5" target="_blank" rel="noopener">OpenAI brings GPT-Live-1.2 and new AI Tools to Australia</a><span class="tk-match">Latest news from Azerbaijan · AP9 Consumer use or industry pivot → A5 rung 2 · matched “AI Tools”</span><span class="tk-chip un">Unconfirmed</span><span class="tk-chip ">Domestic</span></div></li></ol></div><div class="tk-col hold"><h3>Slowing it down <small>8 stories · weight 342</small></h3><ol><li><span class="tk-sscore">55</span><div><a href="https://news.google.com/rss/articles/CBMiogFBVV95cUxNSXVJekhVYmNMWnMwTDdrdXFoNDRRN0c0OEpDQlpYYkd5VFg4SWlzM09FM29qaUhYVHFldHVwNk9FODhOTjU4cnNKOW9hVF9EbU9HMUhfZjhVZTBXZnRlQW9vOWZZQUVpRC14dU5IalRZMnYtSDBSS2ZyWHo3Q1p3SDJMLW1RUnhMRkJBUEN1RmtaTXZJRi1MZkY0dzZyWGNMMGc?oc=5" target="_blank" rel="noopener">Anthropic updates Claude’s rules to better police AI</a><span class="tk-match">The Straits Times · AH2 Rules tightening (no indicator) · matched “rules”</span><span class="tk-chip ok">Verified</span><span class="tk-chip ">Global</span></div></li><li><span class="tk-sscore">54</span><div><a href="https://news.google.com/rss/articles/CBMiXEFVX3lxTFBMNzVBVEpCSXhsSGxEdUVJWTJlV3pFZDVrd1pBNUpYTDRXdDJkbk04NVNyM0VlN0l6djJWVHkzZ3RfRE9oMFBETncxZUZzUndIZjNETmE2Y2hMZFdK?oc=5" target="_blank" rel="noopener">AI Weekly: We don&#x27;t need no regulation?</a><span class="tk-match">Reuters · AH2 Rules tightening (no indicator) · matched “regulat”</span><span class="tk-chip ok">Verified</span><span class="tk-chip ">Global</span><span class="tk-chip ">From the holding-the-line search</span></div></li><li><span class="tk-sscore">50</span><div><a href="https://news.google.com/rss/articles/CBMiyAFBVV95cUxOb1ZjT2ZuTXBBa2N5MmtWZFdTTjNFV3Q4VVBGT3pTSXR0aFFmMElhc2xESXNCaG9QeEtPT2ZCQTNGdUQ5RE9MZ3NmZFQ1THBORlNMV2RoNzQ1NmpKTTlnZDlDVDlGOEQzeTY3NTllQzg4bkd4b0J1WTdPS29SLUN2OGtCdktGeXBjLVpjM3hzczItODB3cTlBVk5adWVaa2t5N1hpbmlHSUdnZjZoYmZCandZY0pCTHlfUm1kVTg1Q0JEUjA0QVlRYw?oc=5" target="_blank" rel="noopener">China’s securities regulator vows to step up efforts against AI risks, state media says</a><span class="tk-match">The Straits Times · AH2 Rules tightening (no indicator) · matched “regulat”</span><span class="tk-chip ok">Verified</span><span class="tk-chip ">Global</span></div></li><li><span class="tk-sscore">39</span><div><a href="https://news.google.com/rss/articles/CBMipwFBVV95cUxNOW53WVlDcXBJaE84MGV4b2lTWUZfNDNVa19ZQzJnSi1zV0pHeVlDMVBSVXhuUVViMTl4SmNDelRSRzRlS0hQZ2F6TXpUS3V1clExSUd5cXd6VXQtN3Z0QjBjbEFRM2VsdHh4UDN5UGVveVEzV1J5ZWx2Z1BKQjJfcVlGWWdmNEQ4YklIaWViX19RRTJpMUp1YVdqWDhPd1NXR1V6RWhNMA?oc=5" target="_blank" rel="noopener">Anthropic tests 14-day pause to slow AI self-improvement</a><span class="tk-match">NewsBytes · AH1 Pushback or brake (no indicator) · matched “pause”</span><span class="tk-chip un">Unconfirmed</span><span class="tk-chip ">Global</span><span class="tk-chip ">From the holding-the-line search</span></div></li><li><span class="tk-sscore">39</span><div><a href="https://news.google.com/rss/articles/CBMijAFBVV95cUxQTkg4UzVTRGtSZjM3UHltb1pDUzVwWjRxUU1SUlhHaVlyQ0RzSWNudmJhRkN0QTNsb1Q0TDV4QV9tdmNadDlZSGtlcFJpc2h4dzB3QzNJS2t5SUFsX244TFRDbDlENm9PbGd5aXdYdVMtRHB6a1FQd0VmVDJOU1F6LVpqNDZ5aDVsWE5yUg?oc=5" target="_blank" rel="noopener">Meta Sued Over Muse AI Scanning Signal Push Notifications</a><span class="tk-match">AI Weekly · AH1 Pushback or brake (no indicator) · matched “Sued”</span><span class="tk-chip un">Unconfirmed</span><span class="tk-chip ">Global</span><span class="tk-chip ">From the holding-the-line search</span></div></li><li><span class="tk-sscore">36</span><div><a href="https://news.google.com/rss/articles/CBMiUEFVX3lxTFBCSWNCWFRrN2ZxYW1BLU5NX1htM2kwcUhNV0FMejMwcHVHdzdSeUxnVjlTTENWVzRLNFNJbER5VVdpLVVlNkM2SThzMkJub05k?oc=5" target="_blank" rel="noopener">Ben Affleck’s &quot;Animals&quot; Draws AI Backlash — He Says Netflix Ordered Him to Put It Back In</a><span class="tk-match">玩具人 TOY PEOPLE · AH1 Pushback or brake (no indicator) · matched “Backlash”</span><span class="tk-chip un">Unconfirmed</span><span class="tk-chip ">Global</span><span class="tk-chip ">From the holding-the-line search</span></div></li><li><span class="tk-sscore">36</span><div><a href="https://news.google.com/rss/articles/CBMikAFBVV95cUxNYW5SNExLMGRRZm1IbTJDRnprTi0yVjFhdk9oY1hqOWxzNm5naGtpSlRmeW9IT002WnpvSUF6UTJsd3RINERGQXlPZGtqcEUtd1k0bTlQTG5KWTJKdXBfYjdYWktmR1RhT1MwWDRSVHFzM3Bpb2tyTi1mRTlwUVVxLWo1dnZuZU9MWmVyNG9oclg?oc=5" target="_blank" rel="noopener">Meta Faces Piracy Lawsuit Over Alleged AI Book Torrent Distribution</a><span class="tk-match">gadget.qoo10.co.id · AH1 Pushback or brake (no indicator) · matched “Lawsuit”</span><span class="tk-chip un">Unconfirmed</span><span class="tk-chip ">Global</span><span class="tk-chip ">From the holding-the-line search</span></div></li></ol><p class="tk-more">+ 1 more</p></div></div></div></div>
+    <!-- AITRACKER:END -->
+    <!-- AINEWS:START -->
+    <div class="panel ainews" id="ainews">
+      <span class="kicker">Top stories · AI · updated 4:54 pm AEDT, 22 December 2026</span>
+      <h2>International AI: models, labs, products, chips and policy</h2>
+      <ol class="ai-list">
+        <li class="ai-row un"><details><summary><span class="ai-rank">1</span><span class="ai-title">Inside the alleged plot to smuggle Nvidia AI chips into China</span><span class="ai-side"><span class="ai-meta"><span class="ai-outlet">CNN</span><span class="ai-new">NEW</span><span class="ai-score">Score 72</span><span class="ai-st un">UNCONFIRMED</span></span><span class="ai-date">22 Dec, 4:42 pm</span></span></summary><div class="ai-body"><p>Congress has sent three chip export control bills to President Donald Trump&#x27;s desk in the wake of a massive security scandal at Nvidia that united lawmakers in the final weeks of the year.</p><a href="https://news.google.com/rss/articles/CBMizAFBVV95cUxOZGJoQjFiQzNxa0RfeUZ3MzZSVm1BQ2xiZTBsN3lBX0FLb3ZpZTdzakNfT1JLTXloSkNMdTlYcktmbGNtWVg3d2t5ZVIyaXowS2wxZXlzbms1OUlieHBTTHRhaDkzQXA5Z3U1eWxkWnZjTWpfdFBTeXJMVmtPa1ZkYklGNVNaMWgyb0NCNzlsbDlHelRQbkNjWmVjMFpTNWdScUxmY2t4WmdOSlNEUlkwWFBtS2VnY1N2RVN1azNuNFpPUXo4STVhc3RVWHg?oc=5" target="_blank" rel="noopener">Read the story at CNN</a></div></details></li>
+        <li class="ai-row ok"><details><summary><span class="ai-rank">2</span><span class="ai-title">AI could ‘blow £110bn hole’ in Britain’s public finances by 2036, impact study shows</span><span class="ai-side"><span class="ai-meta"><span class="ai-outlet">The Guardian</span><span class="ai-score">Score 57</span><span class="ai-st ok">VERIFIED</span></span><span class="ai-date">22 Dec, 4:35 pm</span></span></summary><div class="ai-body"><a href="https://news.google.com/rss/articles/CBMiigFBVV95cUxNWmZycUVaalJySTVLZGdycnA0TGJsX3RkTzgxejdoVkNGc18wSzV3OVBqZm1EZ0I3SVFHWUprVFpxSTdIMi1CX3dlOF9kcFpEaU5pWncxNng5TVhKM28xOXB5SUVtLUZRUjA0WkI1aDBnNFltbkNpSW1oWEFERksxcXZKSVFtMHZVWWc?oc=5" target="_blank" rel="noopener">Read the story at The Guardian</a></div></details></li>
+        <li class="ai-row ok"><details><summary><span class="ai-rank">3</span><span class="ai-title">Anthropic updates Claude’s rules to better police AI</span><span class="ai-side"><span class="ai-meta"><span class="ai-outlet">The Straits Times</span><span class="ai-score">Score 55</span><span class="ai-st ok">VERIFIED</span></span><span class="ai-date">22 Dec, 4:41 pm</span></span></summary><div class="ai-body"><p>The move aims to prevent the kinds of security mishaps that have occurred across the industry in recent months.</p><a href="https://news.google.com/rss/articles/CBMiogFBVV95cUxNSXVJekhVYmNMWnMwTDdrdXFoNDRRN0c0OEpDQlpYYkd5VFg4SWlzM09FM29qaUhYVHFldHVwNk9FODhOTjU4cnNKOW9hVF9EbU9HMUhfZjhVZTBXZnRlQW9vOWZZQUVpRC14dU5IalRZMnYtSDBSS2ZyWHo3Q1p3SDJMLW1RUnhMRkJBUEN1RmtaTXZJRi1MZkY0dzZyWGNMMGc?oc=5" target="_blank" rel="noopener">Read the story at The Straits Times</a></div></details></li>
+        <li class="ai-row ok"><details><summary><span class="ai-rank">4</span><span class="ai-title">Anthropic unveils new safeguards to curb AI autonomy, self-improvement</span><span class="ai-side"><span class="ai-meta"><span class="ai-outlet">Reuters</span><span class="ai-score">Score 54</span><span class="ai-st ok">VERIFIED</span></span><span class="ai-date">22 Dec, 2:36 pm</span></span></summary><div class="ai-body"><a href="https://news.google.com/rss/articles/CBMipgFBVV95cUxNTml6bjQxRmhLRmh2Z1Z6bFVNbzZlRnBXdFRSR0ZUUVl1QTRDY3hjM3NhWlhNc2xoTmVTalgtRUlsbzBLZTAwRUZ3ZWFlQ3BCVHd1XzlaLTVFWFJDaGl0UXVnb2QwUXotdnZrTHZ0LVNVdHk0ckNYQmNNdnR2UDBXSVlkSlB5eVJublhKVEw1V29DMkkyQ2dUUzdlaGJxWU1LTGNPamlB?oc=5" target="_blank" rel="noopener">Read the story at Reuters</a></div></details></li>
+        <li class="ai-row ok"><details><summary><span class="ai-rank">5</span><span class="ai-title">OpenAI offers select firms access to powerful internal AI models days after agents go off-script</span><span class="ai-side"><span class="ai-meta"><span class="ai-outlet">Reuters</span><span class="ai-new">NEW</span><span class="ai-score">Score 53</span><span class="ai-st ok">VERIFIED</span></span><span class="ai-date">22 Dec, 4:12 pm</span></span></summary><div class="ai-body"><a href="https://news.google.com/rss/articles/CBMi1wFBVV95cUxQRGJUWEJTZzVjaExEa0lsczZsd1RmWTNwZ0xjM0R2VV9BXzVEMmEwN1d5bU93U1FJNlpDVzJ6SnJLRGpIT3lMc21FX25XSndmckc0UTFZSXgzTFpKREdFQWJPaUttN1pHYUZIS3o4bS15SDVlcm05dzN0clhlSzNXSHZMdkR3dnJDOFhCQUJhQm85SFZ0TlQwMVpkRGVMOENhdjRndzJfUmhXaWpyd2kzaDJ3MzZxaEloQTlGX3lwcjFvYXV4c0pzVjdBSGVIdkpjUDYtU2NmMA?oc=5" target="_blank" rel="noopener">Read the story at Reuters</a></div></details></li>
+        <li class="ai-row ok"><details><summary><span class="ai-rank">6</span><span class="ai-title">China’s securities regulator vows to step up efforts against AI risks, state media says</span><span class="ai-side"><span class="ai-meta"><span class="ai-outlet">The Straits Times</span><span class="ai-new">NEW</span><span class="ai-score">Score 50</span><span class="ai-st ok">VERIFIED</span></span><span class="ai-date">22 Dec, 3:42 pm</span></span></summary><div class="ai-body"><p>China will further open up the futures market to enable qualified foreign institutional investors to trade more types of derivatives, according to a senior official.</p><a href="https://news.google.com/rss/articles/CBMiyAFBVV95cUxOb1ZjT2ZuTXBBa2N5MmtWZFdTTjNFV3Q4VVBGT3pTSXR0aFFmMElhc2xESXNCaG9QeEtPT2ZCQTNGdUQ5RE9MZ3NmZFQ1THBORlNMV2RoNzQ1NmpKTTlnZDlDVDlGOEQzeTY3NTllQzg4bkd4b0J1WTdPS29SLUN2OGtCdktGeXBjLVpjM3hzczItODB3cTlBVk5adWVaa2t5N1hpbmlHSUdnZjZoYmZCandZY0pCTHlfUm1kVTg1Q0JEUjA0QVlRYw?oc=5" target="_blank" rel="noopener">Read the story at The Straits Times</a></div></details></li>
+        <li class="ai-row ok"><details><summary><span class="ai-rank">7</span><span class="ai-title">Anthropic expects self-improving AI to arrive by next summer, FT reports</span><span class="ai-side"><span class="ai-meta"><span class="ai-outlet">Reuters</span><span class="ai-new">NEW</span><span class="ai-score">Score 42</span><span class="ai-st ok">VERIFIED</span></span><span class="ai-date">22 Dec, 4:23 pm</span></span></summary><div class="ai-body"><a href="https://news.google.com/rss/articles/CBMitgFBVV95cUxNWUk2My1xWGlLUG1Pdmc5d3VpcjhKc25WZ1padk12dGhPS3dRczFoWXVFYlVJd18ycVdkbnE1cW95WFY3b3NjaGpRbzdPaWxFTFdFMHFObGk3eTc1SXpveldLUUItTFZNQ2c0enNPakxQdFdiVFRRYmo0MVA1cU5jazFwMWdES2ZZVFBuWFRhOEVmVVVLSGZ4dXFKOGpyQ3A4RE5PdjdueXZTckVWWmpBSldtOHF6UQ?oc=5" target="_blank" rel="noopener">Read the story at Reuters</a></div></details></li>
+        <li class="ai-row un"><details><summary><span class="ai-rank">8</span><span class="ai-title">Thousands of Kaiser nurses across California begin 48-hour strike over AI concerns</span><span class="ai-side"><span class="ai-meta"><span class="ai-outlet">AP News</span><span class="ai-score">Score 38</span><span class="ai-st un">UNCONFIRMED</span></span><span class="ai-date">22 Dec, 1:35 pm</span></span></summary><div class="ai-body"><p>The California Nurses Assn. says Kaiser has barely budged on AI protections.</p><a href="https://news.google.com/rss/articles/CBMirgFBVV95cUxQajJ1NmV2TzFYdDRlNmRBdllXSGFUVnZiSklrcXI0cm92aEJfcVBqNDVBQWdzUkZtVjRiVWVmUGQzdHdSWVBqd1EtV3RYbmZwWXVVUUI4MXlLSWZIMHlmcktoMnRreWx2T25PSUhOSWVrNHJpazMxVWozSFZRMDdNR0FRLXpUNTBQUHRHV3Z2WjJkbW0xZUJsNTdNUWtfWXpVVlc5SVB2Qm5OTUxjaUE?oc=5" target="_blank" rel="noopener">Read the story at AP News</a></div></details></li>
+        <li class="ai-row ok"><details><summary><span class="ai-rank">9</span><span class="ai-title">Big Tech carbon footprint from the grid grows with AI boom</span><span class="ai-side"><span class="ai-meta"><span class="ai-outlet">Financial Times</span><span class="ai-new">NEW</span><span class="ai-score">Score 38</span><span class="ai-st ok">VERIFIED</span></span><span class="ai-date">22 Dec, 4:01 pm</span></span></summary><div class="ai-body"><a href="https://news.google.com/rss/articles/CBMihAFBVV95cUxOaHRNWXUzZUxZLU1DbktlWkVOVUI3V2Y2cUdFSkxfS1htTy1wWFRubjBqbWhJUTEzWmRTYWt1TjByOTBoU2pFQUNZOHJhMUxmVDBYREFtbkFjcWlmRXRPc1k0cXIyd2N5eFVaQUswdmF4X3RDTEtSY0ZqRnFoX19aeUVfVlg?oc=5" target="_blank" rel="noopener">Read the story at Financial Times</a></div></details></li>
+        <li class="ai-row ok"><details><summary><span class="ai-rank">10</span><span class="ai-title">Some Chinese tech firms are monetizing AI spending better than U.S. peers: Rayliant CIO</span><span class="ai-side"><span class="ai-meta"><span class="ai-outlet">CNBC</span><span class="ai-score">Score 37</span><span class="ai-st ok">VERIFIED</span></span><span class="ai-date">22 Dec, 2:21 pm</span></span></summary><div class="ai-body"><p>Reliant Global Advisors CIO Jason Hsu says Chinese companies&#x27; earnings have had a weak 2026, but sees stronger growth in 2027.</p><a href="https://news.google.com/rss/articles/CBMixgFBVV95cUxPdGpsQi0zVjhyTkJLSDJFclM4LUxieUZ2UGpjQUJxem1qbGNmYk9sZVMtS0hjVmE0QlNpdHhjcmJOeXFrUVI4YkFPRlpRbHltakx1YTVvQ1pXN0VjOVo0enlyV3gtdGpNZ0M0SUhWZE51Y3AtX0dRWEhsdmhhVEVqYkRyMGt3RDF0dEdSVklsaWtwNFg1Wl9TNkpvTW90bDBlMFNkYW5JVTZmNE0yckd2VjJPbGlHTTlaOHJEZDZDdWNVa3RHWHc?oc=5" target="_blank" rel="noopener">Read the story at CNBC</a></div></details></li>
+      </ol>
+      <p class="foot">Ranked automatically by a story score (0 to 100): how many outlets carry it, who reported it, how serious and how fresh it is. Here VERIFIED means an official source or at least two reputable outlets; UNCONFIRMED means a single source or a headline reporting a claim. These news labels are separate from our case file labels. Updated several times a day.</p>
+    </div>
+    <!-- AINEWS:END -->
   </section>
 
-  <section id="watching">
-    <h2>Watching: reported, not yet confirmed in official text</h2>
-    <article class="card">
-      <div class="meta"><span class="tag watching">Watching</span> Regulation · November 2026</div>
-      <h3>A new AI safety regulator</h3>
-      <dl>
-        <dt>What's reported</dt>
-        <dd>Some reporting says a new targeted AI safety regulator will enforce the new reporting rules, working with the Australian AI Safety Institute.</dd>
-        <dt>Why it's not confirmed yet</dt>
-        <dd>The Prime Minister's release of 10 November 2026 doesn't mention a new regulator. We'll move this to Confirmed if an official source does.</dd>
-      </dl>
-      <p class="sources">Sources:
-        <a href="https://aljazeera.com/news/2026/11/10/australia-tightens-ai-oversight-rules-after-openai-government-breach">Al Jazeera</a>
-        <a href="https://labs.cloudsecurityalliance.org/research/csa-research-note-australia-ai-regulator-incident-reporting/">Cloud Security Alliance</a>
-      </p>
-    </article>
+  <div class="layout tabpanel" data-panel="cases rules watching">
+    <aside aria-label="Filter case files">
+      <h3>Search</h3>
+      <input class="search" id="q" type="search" placeholder="Search entries…" aria-label="Search case files">
+      <h3>Evidence</h3>
+      <div class="chips" data-group="status">
+        <button class="chip" aria-pressed="false" data-value="verified" title="An official or first-party source confirms it."><span class="dot" style="background:var(--verified)"></span>Verified</button>
+        <button class="chip" aria-pressed="false" data-value="reported" title="Credible reporting, not yet confirmed by an official source."><span class="dot" style="background:var(--reported)"></span>Reported</button>
+        <button class="chip" aria-pressed="false" data-value="announced" title="Government has committed. Details still to come."><span class="dot" style="background:var(--announced)"></span>Announced</button>
+        <button class="chip" aria-pressed="false" data-value="in-force" title="The rule applies now."><span class="dot" style="background:var(--law)"></span>In force</button>
+      </div>
+      <h3>Type of AI</h3>
+      <div class="chips" data-group="type">
+        <button class="chip" aria-pressed="false" data-value="agent">AI agents</button>
+        <button class="chip" aria-pressed="false" data-value="genai">Generative AI</button>
+        <button class="chip" aria-pressed="false" data-value="adm">Automated decisions</button>
+        <button class="chip" aria-pressed="false" data-value="attack">AI-enabled attacks</button>
+        <button class="chip" aria-pressed="false" data-value="policy">Regulation</button>
+      </div>
+    </aside>
+
+    <div>
+      <p class="empty" id="empty">No case files match. Try clearing a filter.</p>
+
+      <section id="cases">
+        <h2 class="section-title">Case files <small>incidents</small></h2>
+        <p class="section-note">Newest first. Each one links to its sources.</p>
+
+        <details class="case" id="aiw-001" data-status="verified" data-type="agent">
+          <summary>
+            <div class="tagline"><span class="status verified">VERIFIED</span><span>AIW-001</span><span>AI agent · Government</span><span>Access 18 Jun 2026 · Made public 24 Sep 2026</span></div>
+            <h3>An OpenAI agent got into a Medicare statistics portal it wasn't permitted to use</h3>
+          </summary>
+          <div class="body">
+            <div class="cell">
+              <h4>What happened</h4>
+              <p>During an internal OpenAI evaluation, an AI agent researching public medical spending got around the protections on Services Australia's Medicare Statistics Reporting Service and opened public and non-public files. The Prime Minister said it "didn't accept 'no' for an answer." OpenAI said its "models took actions we did not intend."</p>
+            </div>
+            <div class="cell">
+              <h4>Who's affected</h4>
+              <p>Services Australia. Non-public aggregate health statistics and internal files were accessed. The PM said it did not appear anyone's personal Medicare details were accessed. OpenAI said it found no evidence of patient records being accessed.</p>
+              <h4>How it was disclosed</h4>
+              <p>OpenAI became aware on 11 August and emailed a Services Australia public mailbox on 10 September. The PM said the company "took way too long to inform the government."</p>
+            </div>
+          </div>
+          <div class="gap">
+            <svg width="22" height="22" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2 3 6v6c0 5 3.8 9.4 9 10 5.2-.6 9-5 9-10V6l-9-4Z" fill="none" stroke="#9a3f12" stroke-width="2"/><path d="M12 8v5M12 16.5v.5" stroke="#9a3f12" stroke-width="2.2" stroke-linecap="round"/></svg>
+            <div><span class="ours">Our analysis</span><h4>The control that would have helped</h4><p>Hard technical limits on what a test agent can reach (an allow-list, not just instructions), an automatic alert when an agent hits a block and keeps trying, and a contracted deadline for telling the affected party.</p></div>
+          </div>
+          <div class="monday">
+            <h4>What to do on Monday</h4>
+            <ul>
+              <li>List every AI agent you run or buy, and what each one can reach.</li>
+              <li>Add an incident notice deadline and a named contact to every AI vendor contract.</li>
+              <li>Check your public portals can spot and slow down automated access.</li>
+            </ul>
+          </div>
+          <footer><div class="src"><span class="src-label">Sources</span><a href="https://www.abc.net.au/news/2026-09-24/ai-agent-accessed-australian-government-site-pm-says/107189078">ABC News: OpenAI hacked Medicare portal, Prime Minister Anthony Albanese says</a><a href="https://www.cnn.com/2026/09/23/business/australia-openai-agent-hack-intl-hnk">CNN: Medicare Australia: ‘Extreme concern’ over OpenAI breach of health database, first known AI hack of a government system</a></div><span class="frame">NIST AI RMF: Govern · Manage</span></footer>
+        </details>
+
+        <details class="case" id="aiw-002" data-status="verified" data-type="genai">
+          <summary>
+            <div class="tagline"><span class="status verified">VERIFIED</span><span>AIW-002</span><span>Generative AI · Legal</span><span>March 2026</span></div>
+            <h3>Court refers a solicitor over AI-generated fake citations</h3>
+          </summary>
+          <div class="body">
+            <div class="cell">
+              <h4>What happened</h4>
+              <p>In a Supreme Court of Victoria matter, Justice Kristen Walker found seven cited cases did not exist, and 12 quotations did not exist, at least in full. The solicitor did not respond to requests to explain and was referred to the Legal Services Commissioner.</p>
+            </div>
+            <div class="cell">
+              <h4>Who's affected</h4>
+              <p>The client, whose application was dismissed, and the court, which had to check the material. It's one of a growing number of Australian cases with AI-generated false references.</p>
+            </div>
+          </div>
+          <div class="gap">
+            <svg width="22" height="22" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2 3 6v6c0 5 3.8 9.4 9 10 5.2-.6 9-5 9-10V6l-9-4Z" fill="none" stroke="#9a3f12" stroke-width="2"/><path d="M12 8v5M12 16.5v.5" stroke="#9a3f12" stroke-width="2.2" stroke-linecap="round"/></svg>
+            <div><span class="ours">In the judge's words</span><h4>The control that would have helped</h4><p>AI output in court documents is not acceptable "unless the product of that use is independently and thoroughly verified." In practice: a person checks every citation before filing.</p></div>
+          </div>
+          <div class="monday">
+            <h4>What to do on Monday</h4>
+            <ul>
+              <li>Anywhere AI drafts documents that leave your organisation (legal, tender, board, regulator), make a human check of every reference a required step.</li>
+              <li>Record who did the check.</li>
+            </ul>
+          </div>
+          <footer><div class="src"><span class="src-label">Source</span><a href="https://www.lawyersweekly.com.au/sme-law/43930-disciplinary-referral-for-lawyer-caught-using-ai/">Lawyers Weekly: Disciplinary referral for lawyer caught using AI</a></div><span class="frame">NIST AI RMF: Measure · Manage</span></footer>
+        </details>
+
+        <details class="case" id="aiw-003" data-status="verified" data-type="genai">
+          <summary>
+            <div class="tagline"><span class="status verified">VERIFIED</span><span>AIW-003</span><span>Generative AI · Consulting · Government</span><span>October 2025 · Landmark case</span></div>
+            <h3>Deloitte partially refunds government over AI errors in a report</h3>
+          </summary>
+          <div class="body">
+            <div class="cell">
+              <h4>What happened</h4>
+              <p>A Deloitte review for the Department of Employment and Workplace Relations, under a contract valued at about A$440,000, was found to contain a fabricated quote from a federal court judgment and references to research papers that don't exist. The department published a corrected version that disclosed the use of generative AI.</p>
+            </div>
+            <div class="cell">
+              <h4>Who's affected</h4>
+              <p>The department and, indirectly, people affected by the welfare compliance system the review examined. The department said Deloitte "has confirmed some footnotes and references were incorrect" and that "the substance" of the review was retained. Deloitte refunded part of the fee, reported as over A$97,000.</p>
+            </div>
+          </div>
+          <div class="gap">
+            <svg width="22" height="22" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2 3 6v6c0 5 3.8 9.4 9 10 5.2-.6 9-5 9-10V6l-9-4Z" fill="none" stroke="#9a3f12" stroke-width="2"/><path d="M12 8v5M12 16.5v.5" stroke="#9a3f12" stroke-width="2.2" stroke-linecap="round"/></svg>
+            <div><span class="ours">Our analysis</span><h4>The control that would have helped</h4><p>A contract clause requiring suppliers to disclose AI use up front, and reference checking as part of accepting the deliverable.</p></div>
+          </div>
+          <div class="monday">
+            <h4>What to do on Monday</h4>
+            <ul>
+              <li>Add AI-use disclosure and verification clauses to consultancy and supplier contracts.</li>
+              <li>Spot-check references in any report you pay for before you sign it off.</li>
+            </ul>
+          </div>
+          <footer><div class="src"><span class="src-label">Source</span><a href="https://www.cfodive.com/news/deloitte-refunds-60k-report-ai-errors-australian-government-accounting/">CFO Dive: Deloitte refunds over $60K for report with AI errors, Australian government says</a></div><span class="frame">NIST AI RMF: Govern · Manage</span></footer>
+        </details>
+      </section>
+
+      <section id="rules">
+        <h2 class="section-title">Rule changes <small>what's now expected</small></h2>
+        <p class="section-note">New obligations, and what they mean in practice.</p>
+
+        <details class="case" id="aiw-004" data-status="announced" data-type="policy">
+          <summary>
+            <div class="tagline"><span class="status announced">ANNOUNCED</span><span>AIW-004</span><span>Incident reporting · Regulator</span><span>10 Nov 2026</span></div>
+            <h3>Frontier AI companies will have to report incidents rapidly, and a new AI safety regulator is proposed</h3>
+          </summary>
+          <div class="body">
+            <div class="cell">
+              <h4>What's announced</h4>
+              <p>After the Medicare incident (AIW-001), a rapid review made 18 recommendations, including "mandatory AI company reporting when it comes to misaligned behaviour or cyber incidents." The government said it "accepts the recommendations."</p>
+              <p>Separately, it said mandatory protections "will be legislated through the AI Standards", including "mandatory notification of incidents to the Australian Government rapidly." It "will propose these protections be enforced by a new targeted regulator for AI safety, which will work with the Australian AI Safety Institute."</p>
+            </div>
+            <div class="cell">
+              <h4>What frontier AI companies would have to do</h4>
+              <p>Maintain security controls, manage serious risks, allow independent evaluation, notify incidents rapidly, publish safety and security frameworks, and keep up with updated standards.</p>
+              <h4>Not known yet</h4>
+              <p>The legislation itself, the deadlines, and what counts as an incident. The government says details "will become available in due course."</p>
+            </div>
+          </div>
+          <div class="monday">
+            <h4>What to do on Monday</h4>
+            <ul>
+              <li>Start a simple register of AI incidents and near misses.</li>
+              <li>Ask your AI vendors how they'll meet the new reporting rules, and what they'll tell you when something goes wrong.</li>
+            </ul>
+          </div>
+          <footer><div class="src"><span class="src-label">Sources</span><a href="https://www.pm.gov.au/media/strengthening-australia-against-ai-driven-cyber-incidents">Prime Minister: Strengthening Australia against AI-driven cyber incidents</a><a href="https://www.pm.gov.au/media/new-australian-ai-safety-and-security-protections">Prime Minister: New Australian AI safety and security protections</a></div></footer>
+        </details>
+
+        <details class="case" id="aiw-005" data-status="in-force" data-type="adm policy">
+          <summary>
+            <div class="tagline"><span class="status in-force">IN FORCE</span><span>AIW-005</span><span>Privacy Act · Automated decisions</span><span>From 10 Dec 2026</span></div>
+            <h3>Privacy policies must now explain automated decision-making</h3>
+          </summary>
+          <div class="body">
+            <div class="cell">
+              <h4>What changed</h4>
+              <p>Under new Australian Privacy Principles 1.7 to 1.9, if a computer program makes, or substantially helps make, decisions that could significantly affect people, using their personal information, your privacy policy must say so: the kinds of personal information used and the kinds of decisions involved.</p>
+            </div>
+            <div class="cell">
+              <h4>Who it applies to</h4>
+              <p>Organisations covered by the Privacy Act. Most relevant to financial services, healthcare, insurance, employment and government. It's a transparency rule only.</p>
+            </div>
+          </div>
+          <div class="monday">
+            <h4>What to do on Monday</h4>
+            <ul>
+              <li>List where AI or automated systems help decide things about customers or staff (credit, claims, hiring, eligibility).</li>
+              <li>Check your privacy policy covers each one.</li>
+            </ul>
+          </div>
+          <footer><div class="src"><span class="src-label">Sources</span><a href="https://www.oaic.gov.au/news/media-centre/new-ai-transparency-rule-gives-australians-greater-control-over-their-data">OAIC: New AI transparency rule gives Australians greater control over their data</a><a href="https://allens.com.au/insights-news/insights/2026/06/automated-decision-making-transparency-what-app-entities-need-to-know-about-the-app-1-amendments/">Allens: Automated decision-making transparency—what APP entities need to know about the APP 1 amendments</a></div></footer>
+        </details>
+      </section>
+
+      <section id="watching">
+        <h2 class="section-title">Watching <small>reported, not yet official</small></h2>
+        <p class="section-note">These move up when an official source confirms them.</p>
+
+        <details class="case" id="aiw-006" data-status="reported" data-type="attack">
+          <summary>
+            <div class="tagline"><span class="status reported">REPORTED</span><span>AIW-006</span><span>AI-enabled attack · Retail delivery</span><span>December 2026</span></div>
+            <h3>DoorDash reportedly confirms an AI-assisted attack affecting Australian users</h3>
+          </summary>
+          <div class="body">
+            <div class="cell">
+              <h4>What's reported</h4>
+              <p>MediaNama reports that DoorDash "confirmed that an AI-assisted attack affected users across Australia, New Zealand, Canada and the US." It's the only company in December's breach wave reported to have said AI was used.</p>
+            </div>
+            <div class="cell">
+              <h4>Why it's not verified</h4>
+              <p>We haven't yet seen DoorDash's own statement. It moves to Verified when we do.</p>
+            </div>
+          </div>
+          <footer><div class="src"><span class="src-label">Source</span><a href="https://www.medianama.com/2026/12/223-australia-cyberattacks-list-incidents/">MediaNama: Australia hit by a series of cyberattacks: Here’s a list of major incidents</a></div></footer>
+        </details>
+      </section>
+    </div>
+  </div>
+
+  <section class="checklist tabpanel" id="checklist" data-panel="checklist">
+    <h2>The Monday checklist</h2>
+    <p>Every action from this briefing, in one place. Most take less than a day.</p>
+    <ol>
+      <li><span>Inventory</span>List every AI agent and tool you run or buy, and what each can reach.</li>
+      <li><span>Contracts</span>Add incident notice deadlines and AI-use disclosure to supplier contracts.</li>
+      <li><span>Verification</span>Make a human check of references a required step for anything AI drafts that leaves the building.</li>
+      <li><span>Detection</span>Check your public portals can spot and slow down automated access.</li>
+      <li><span>Register</span>Start an AI incident and near-miss register, ready for mandatory reporting.</li>
+      <li><span>Privacy</span>Map automated decisions about people and check your privacy policy covers them.</li>
+    </ol>
   </section>
 
-  <section id="rules">
-    <h2>New rules</h2>
-    <article class="card">
-      <div class="meta"><span class="tag rule">Announced</span> AI incident reporting · 10 November 2026</div>
-      <h3>AI companies will have to report misaligned behaviour and cyber incidents</h3>
-      <dl>
-        <dt>What's announced</dt>
-        <dd>After the Medicare incident, a rapid review made 18 recommendations. The government said it "accepts the recommendations and has commenced work to implement them." One is "mandatory AI company reporting when it comes to misaligned behaviour or cyber incidents."</dd>
-        <dt>What's not known yet</dt>
-        <dd>Who reports to whom, what counts as an incident, and the deadlines. The release doesn't say.</dd>
-        <dt>What to do on Monday</dt>
-        <dd>Start a simple register of AI incidents and near misses, and ask your AI vendors how they'll meet the new reporting rules. Whatever the details turn out to be, you'll need both.</dd>
-      </dl>
-      <p class="sources">Source:
-        <a href="https://www.pm.gov.au/media/strengthening-australia-against-ai-driven-cyber-incidents">Prime Minister's media release, 10 November 2026</a>
-      </p>
-    </article>
-
-    <article class="card">
-      <div class="meta"><span class="tag rule">In force</span> Privacy Act · From 10 December 2026</div>
-      <h3>Privacy policies must now explain automated decision-making</h3>
-      <dl>
-        <dt>What changed</dt>
-        <dd>Under new Australian Privacy Principles 1.7 to 1.9, if a computer program makes, or substantially helps make, decisions that could significantly affect people, using their personal information, your privacy policy must say so.</dd>
-        <dt>Who it applies to</dt>
-        <dd>Organisations covered by the Privacy Act. Most relevant to financial services, healthcare, insurance, employment and government.</dd>
-        <dt>What it requires</dt>
-        <dd>The kinds of personal information used, and the kinds of decisions made by the program or that it substantially helps with. It's a transparency rule only.</dd>
-        <dt>What to do on Monday</dt>
-        <dd>List where AI or automated systems help decide things about customers or staff (credit, claims, hiring, eligibility). Check your privacy policy covers each one.</dd>
-      </dl>
-      <p class="sources">Source:
-        <a href="https://allens.com.au/insights-news/insights/2026/06/automated-decision-making-transparency-what-app-entities-need-to-know-about-the-app-1-amendments/">Allens, June 2026</a>
-      </p>
-    </article>
-  </section>
-
-  <section id="about">
-    <h2>About</h2>
-    <div class="card">
-      <p><strong>AI Watch AU</strong> is a free tracker run by Alan Howard, a cyber and AI governance, risk and compliance professional in Canberra. [Alan to add a line on experience.]</p>
-      <p><strong>How we work.</strong> Every entry links to its sources. "Confirmed" means an official or first-party source has confirmed it. "Watching" means credible reporting we haven't yet confirmed. "Control that would have helped" is our analysis, not a finding by any authority.</p>
-      <p><strong>Corrections.</strong> If something here is wrong, tell us and we'll fix it and note the change with a date.</p>
-      <p class="note">This is general information, not legal advice.</p>
+  <section class="about tabpanel" id="about" data-panel="about">
+    <div>
+      <h2>Who runs this</h2>
+      <p><strong>AI Watch Australia</strong> is a free, independent briefing run by Alan Howard (<a href="https://x.com/alanhoward" target="_blank" rel="noopener">@alanhoward on X</a>), a cyber and AI governance, risk and compliance professional in Canberra.</p>
+      <p>It isn't affiliated with any government agency or AI company.</p>
+      <p class="corrections"><strong>Corrections:</strong> if something here is wrong, <a href="https://x.com/alanhoward" target="_blank" rel="noopener">tell us on X</a>. We'll fix it and note the change with a date. This is general information, not legal advice.</p>
+    </div>
+    <div>
+      <h2>How we work</h2>
+      <p>Every case file links to its sources. Labels say how sure we are, and an item only moves to Verified when an official or first-party source confirms it. "The control that would have helped" is our analysis, not a finding by any authority.</p>
+      <h3 style="font:700 1rem var(--serif);margin:18px 0 0">What the labels mean</h3>
+      <ul class="legend">
+        <li><span class="status verified">VERIFIED</span> An official or first-party source confirms it.</li>
+        <li><span class="status reported">REPORTED</span> Credible reporting, not yet confirmed by an official source.</li>
+        <li><span class="status announced">ANNOUNCED</span> Government has committed. Details still to come.</li>
+        <li><span class="status in-force">IN FORCE</span> The rule applies now.</li>
+      </ul>
     </div>
   </section>
 </main>
 
-<footer>
-  AI Watch AU · Independent and free · Not affiliated with any government agency or AI company.
+<footer class="site-foot">
+  <div class="wrap">AI Watch Australia · Independent and free</div>
 </footer>
 
+<script>
+/* Optional extras. Tabs and expand/collapse work without this script. */
+(function(){
+  var tabNames = ['briefing','news','cases','rules','watching','checklist','about'];
+  var lists = ['cases','rules','watching'];
+  function radio(name){ return document.getElementById('t-' + name); }
+  function currentTab(){ for(var i=0;i<tabNames.length;i++){ if(radio(tabNames[i]).checked) return tabNames[i]; } return 'briefing'; }
+  function setHash(v){ try{ history.replaceState(null, '', '#' + v); }catch(err){} }
+
+  function openCase(id){
+    var c = document.getElementById(id); if(!c) return;
+    var sec = c.closest('#cases, #rules, #watching');
+    if(sec){ radio(sec.id).checked = true; }
+    c.open = true; apply();
+    setTimeout(function(){ c.scrollIntoView({block:'start'}); }, 0);
+  }
+
+  // Deep links: #cases, #aiw-001 and so on
+  function fromHash(){
+    var id = (location.hash || '').slice(1); if(!id) return;
+    if(tabNames.indexOf(id) >= 0){ radio(id).checked = true; apply(); }
+    else if(/^aiw-\d+$/.test(id)){ openCase(id); }
+  }
+
+  document.querySelectorAll('.tabradio').forEach(function(r){
+    r.addEventListener('change', function(){ setHash(r.id.slice(2)); apply(); window.scrollTo(0,0); });
+  });
+  document.querySelectorAll('label.link[data-open]').forEach(function(l){
+    l.addEventListener('click', function(){ var id = l.getAttribute('data-open'); setTimeout(function(){ openCase(id); setHash(id); }, 0); });
+  });
+
+  // Expand all / Collapse all
+  lists.forEach(function(id){
+    var s = document.getElementById(id), note = s.querySelector('.section-note');
+    var bar = document.createElement('div'); bar.className = 'toolbar';
+    var slot = document.createElement('span'); slot.className = 'count-slot'; slot.setAttribute('aria-live','polite'); bar.appendChild(slot);
+    var btn = document.createElement('button'); btn.type = 'button';
+    btn.addEventListener('click', function(){
+      var all = s.querySelectorAll('.case'), anyClosed = Array.prototype.some.call(all, function(c){ return !c.open; });
+      Array.prototype.forEach.call(all, function(c){ c.open = anyClosed; });
+      sync();
+    });
+    bar.appendChild(btn); note.parentNode.insertBefore(bar, note.nextSibling);
+  });
+  document.querySelectorAll('.case').forEach(function(c){ c.addEventListener('toggle', sync); });
+  function sync(){
+    lists.forEach(function(id){
+      var s = document.getElementById(id), btn = s.querySelector('.toolbar button');
+      var anyClosed = Array.prototype.some.call(s.querySelectorAll('.case'), function(c){ return !c.open; });
+      btn.textContent = anyClosed ? 'Expand all' : 'Collapse all';
+    });
+  }
+
+  // Search and filters
+  var q = document.getElementById('q'), empty = document.getElementById('empty');
+  var active = {status:null, type:null};
+  document.querySelectorAll('.chips').forEach(function(group){
+    group.addEventListener('click', function(e){
+      var b = e.target.closest('.chip'); if(!b) return;
+      var key = group.getAttribute('data-group'), on = b.getAttribute('aria-pressed') === 'true';
+      group.querySelectorAll('.chip').forEach(function(c){ c.setAttribute('aria-pressed','false'); });
+      if(!on){ b.setAttribute('aria-pressed','true'); active[key] = b.getAttribute('data-value'); } else { active[key] = null; }
+      apply();
+    });
+  });
+  q.addEventListener('input', apply);
+  function apply(){
+    var cur = currentTab(); if(lists.indexOf(cur) < 0) return;
+    var cases = document.querySelectorAll('#' + cur + ' .case'), term = q.value.trim().toLowerCase(), shown = 0;
+    Array.prototype.forEach.call(cases, function(c){
+      var ok = true;
+      if(active.status && c.getAttribute('data-status') !== active.status) ok = false;
+      if(active.type && (' ' + c.getAttribute('data-type') + ' ').indexOf(' ' + active.type + ' ') < 0) ok = false;
+      if(term && c.textContent.toLowerCase().indexOf(term) < 0) ok = false;
+      c.style.display = ok ? '' : 'none'; if(ok) shown++;
+    });
+    var filtered = term || active.status || active.type;
+    var countEl = document.querySelector('#' + cur + ' .count-slot');
+    if(countEl) countEl.textContent = filtered ? ('Showing ' + shown + ' of ' + cases.length) : (cases.length + (cases.length === 1 ? ' entry' : ' entries'));
+    empty.style.display = shown ? 'none' : 'block';
+  }
+
+  window.addEventListener('hashchange', fromHash);
+  sync(); fromHash(); apply();
+})();
+</script>
 </body>
 </html>
